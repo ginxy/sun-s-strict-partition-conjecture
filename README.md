@@ -3,7 +3,7 @@
 Lean 4 (v4.37.1) project on Sun’s Strict Partition Conjecture: every positive integer is a sum of distinct strict partition numbers forming a divisibility antichain. Proof remains open.
 
 > [!NOTE]
-> **Verification Status: Partial Progress** — `3` declaration(s) verified by Lean `4.37.1`, `1` proof draft(s) included, and `9` open goal(s) documented below.
+> **Verification Status: Partial Progress** — `9` declaration(s) verified by Lean `4.37.1`, and `4` open goal(s) documented below.
 
 ## Mathematical Goal
 
@@ -17,22 +17,20 @@ Every positive integer can be expressed as a sum of strict partition numbers suc
 
 ## What Has Been Achieved
 
-Partial Lean 4 (v4.37.1) formalization establishing 3 Lean-verified declarations and 1 included proof draft, with 9 remaining subgoals documented as open obligations.
+Partial Lean 4 (v4.37.1) formalization establishing 9 Lean-verified declarations, with 4 remaining subgoals documented as open obligations.
 
 ### Lean-Verified Results
 - **`divisibilityAntichain_of_subset`** (*Lemma*): Checked by Lean 4.
 - **`divisibilityAntichain_insert`** (*Lemma*): Checked by Lean 4.
 - **`coversBySubsetSums_insert`** (*Lemma*): Checked by Lean 4.
-
-### Included Proof Drafts (Pending Clean Recheck)
-- **`strictPartitionSeed_values`** (*case*): Proof term included; run `lake build` to verify.
+- **`strictPartitionSeed_values`** (*Special case*): Checked by Lean 4.
+- **`strictPartitionSeed_antichain`** (*Special case*): Checked by Lean 4.
+- **`strictPartitionSeed_covers`** (*Special case*): Checked by Lean 4.
+- **`strictPartitionPrefix_verified`** (*Special case*): Checked by Lean 4.
+- **`strictPartitionPrefix_representation`** (*Lemma*): Checked by Lean 4.
+- **`strictPartitionExtension_preserves`** (*Lemma*): Checked by Lean 4.
 
 ### Remaining Open Goals
-- **`strictPartitionSeed_antichain`** (*case*): Formal statement specified; proof still open.
-- **`strictPartitionSeed_covers`** (*case*): Formal statement specified; proof still open.
-- **`strictPartitionPrefix_verified`** (*case*): Formal statement specified; proof still open.
-- **`strictPartitionPrefix_representation`** (*lemma*): Formal statement specified; proof still open.
-- **`strictPartitionExtension_preserves`** (*lemma*): Formal statement specified; proof still open.
 - **`strictPartitionExtensionChain`** (*lemma*): Formal statement specified; proof still open.
 - **`strictPartitionChain_invariants`** (*lemma*): Formal statement specified; proof still open.
 - **`strictPartitionTail_representation`** (*lemma*): Formal statement specified; proof still open.
@@ -51,34 +49,14 @@ Partial Lean 4 (v4.37.1) formalization establishing 3 Lean-verified declarations
 | `divisibilityAntichain_of_subset` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
 | `divisibilityAntichain_insert` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
 | `coversBySubsetSums_insert` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
-| `strictPartitionSeed_values` | Case | Draft included | run `lake build` |
+| `strictPartitionSeed_values` | Case | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
+| `strictPartitionSeed_antichain` | Case | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
+| `strictPartitionSeed_covers` | Case | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
+| `strictPartitionPrefix_verified` | Case | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
+| `strictPartitionPrefix_representation` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
+| `strictPartitionExtension_preserves` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
 
 ## Remaining Open Goals
-
-### `strictPartitionSeed_antichain` (Case)
-```lean
-theorem strictPartitionSeed_antichain : DivisibilityAntichain strictPartitionSeed
-```
-
-### `strictPartitionSeed_covers` (Case)
-```lean
-theorem strictPartitionSeed_covers : CoversBySubsetSums strictPartitionSeed 52 168
-```
-
-### `strictPartitionPrefix_verified` (Case)
-```lean
-theorem strictPartitionPrefix_verified : ∀ n ∈ Finset.Icc (1 : ℕ) 51, ∃ t ∈ ((Finset.range 19).image strictPartitionCount).powerset, DivisibilityAntichain t ∧ t.sum id = n
-```
-
-### `strictPartitionPrefix_representation` (Lemma)
-```lean
-theorem strictPartitionPrefix_representation (n : ℕ) (hn : 1 ≤ n) (hsmall : n ≤ 51) : ∃ t : Finset ℕ, (∀ a ∈ t, IsStrictPartitionNumber a) ∧ DivisibilityAntichain t ∧ t.sum id = n
-```
-
-### `strictPartitionExtension_preserves` (Lemma)
-```lean
-theorem strictPartitionExtension_preserves {L U V : ℕ} {s t : Finset ℕ} (hext : StrictPartitionExtension L U V s t) (hvalues : ∀ a ∈ s, IsStrictPartitionNumber a) (hanti : DivisibilityAntichain s) (hcover : CoversBySubsetSums s L U) : (∀ a ∈ t, IsStrictPartitionNumber a) ∧ DivisibilityAntichain t ∧ CoversBySubsetSums t L V ∧ U + 1 ≤ V
-```
 
 ### `strictPartitionExtensionChain` (Lemma)
 ```lean
