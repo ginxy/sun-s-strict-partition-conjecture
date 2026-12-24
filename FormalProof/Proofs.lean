@@ -255,14 +255,31 @@ theorem strictPartitionExtension_preserves {L U V : ℕ} {s t : Finset ℕ} (hex
     · exact hvalues a ha
   · omega
 
+-- [Verified by Lean 4.37.1]
+theorem strictPartitionExtension_bound {L U V : ℕ} {s t : Finset ℕ} (h : StrictPartitionExtension L U V s t) : ∃ x ∈ Finset.Icc 1 (U + 1 - L), t = insert x s ∧ V = U + x := by
+  rcases h with ⟨x, hx, _, _, _, hle, ht, hV⟩
+  exact ⟨x, Finset.mem_Icc.mpr ⟨hx, by omega⟩, ht, hV⟩
+
 /--
 Remaining Open Goals (not yet formally proved — commented so `lake build` verifies all proved declarations cleanly without `sorry`):
 
-• LEMMA `strictPartitionExtensionChain`:
-theorem strictPartitionExtensionChain : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
+• LEMMA `strictPartitionExtension_finite_chains`:
+theorem strictPartitionExtension_finite_chains (n : ℕ) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
+
+• LEMMA `strictPartitionExtension_finite_successors`:
+theorem strictPartitionExtension_finite_successors (L U : ℕ) (s : Finset ℕ) : Set.Finite {p : Finset ℕ × ℕ | StrictPartitionExtension L U p.2 s p.1}
 
 • LEMMA `strictPartitionChain_invariants`:
 theorem strictPartitionChain_invariants (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ) (hseed : sets 0 = strictPartitionSeed) (hupper : upper 0 = 168) (hstep : ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) (k : ℕ) : (∀ a ∈ sets k, IsStrictPartitionNumber a) ∧ DivisibilityAntichain (sets k) ∧ CoversBySubsetSums (sets k) 52 (upper k) ∧ 168 + k ≤ upper k
+
+• LEMMA `strictPartitionExtension_unbounded_successor`:
+theorem strictPartitionExtension_unbounded_successor (s : Finset ℕ) (U : ℕ) (h : ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = s ∧ upper 0 = U ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) : ∃ (t : Finset ℕ) (V : ℕ), StrictPartitionExtension 52 U V s t ∧ ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = t ∧ upper 0 = V ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
+
+• LEMMA `strictPartitionExtension_infinite_of_finite`:
+theorem strictPartitionExtension_infinite_of_finite (s : Finset ℕ) (U : ℕ) (h : ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = s ∧ upper 0 = U ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = s ∧ upper 0 = U ∧ ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
+
+• LEMMA `strictPartitionExtensionChain`:
+theorem strictPartitionExtensionChain : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
 
 • LEMMA `strictPartitionTail_representation`:
 theorem strictPartitionTail_representation (n : ℕ) (hn : 52 ≤ n) : ∃ t : Finset ℕ, (∀ a ∈ t, IsStrictPartitionNumber a) ∧ DivisibilityAntichain t ∧ t.sum id = n
