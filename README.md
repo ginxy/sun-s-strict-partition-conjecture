@@ -3,7 +3,7 @@
 Lean 4 (v4.37.1) project on Sun’s Strict Partition Conjecture: every positive integer is a sum of distinct strict partition numbers forming a divisibility antichain. Proof remains open.
 
 > [!NOTE]
-> **Verification Status: Partial Progress** — `10` declaration(s) verified by Lean `4.37.1`, and `8` open goal(s) documented below.
+> **Verification Status: Partial Progress** — `12` declaration(s) verified by Lean `4.37.1`, `1` proof draft(s) included, and `9` open goal(s) documented below.
 
 ## Mathematical Goal
 
@@ -17,9 +17,10 @@ Every positive integer can be expressed as a sum of strict partition numbers suc
 
 ## What Has Been Achieved
 
-Partial Lean 4 (v4.37.1) formalization establishing 10 Lean-verified declarations, with 8 remaining subgoals documented as open obligations.
+Partial Lean 4 (v4.37.1) formalization establishing 12 Lean-verified declarations and 1 included proof draft, with 9 remaining subgoals documented as open obligations.
 
 ### Lean-Verified Results
+- **`strictPartitionExtension_certificate_erase`** (*Lemma*): Checked by Lean 4.
 - **`divisibilityAntichain_of_subset`** (*Lemma*): Checked by Lean 4.
 - **`divisibilityAntichain_insert`** (*Lemma*): Checked by Lean 4.
 - **`coversBySubsetSums_insert`** (*Lemma*): Checked by Lean 4.
@@ -30,11 +31,16 @@ Partial Lean 4 (v4.37.1) formalization establishing 10 Lean-verified declaration
 - **`strictPartitionPrefix_representation`** (*Lemma*): Checked by Lean 4.
 - **`strictPartitionExtension_preserves`** (*Lemma*): Checked by Lean 4.
 - **`strictPartitionExtension_bound`** (*Lemma*): Checked by Lean 4.
+- **`strictPartitionExtension_of_admissible`** (*Lemma*): Checked by Lean 4.
+
+### Included Proof Drafts (Pending Clean Recheck)
+- **`strictPartitionExtension_append`** (*lemma*): Proof term included; run `lake build` to verify.
 
 ### Remaining Open Goals
-- **`strictPartitionExtension_finite_chains`** (*lemma*): Formal statement specified; proof still open.
 - **`strictPartitionExtension_finite_successors`** (*lemma*): Formal statement specified; proof still open.
+- **`strictPartitionExtension_chain_of_certificate`** (*lemma*): Formal statement specified; proof still open.
 - **`strictPartitionChain_invariants`** (*lemma*): Formal statement specified; proof still open.
+- **`strictPartitionExtension_finite_chains`** (*lemma*): Formal statement specified; proof still open.
 - **`strictPartitionExtension_unbounded_successor`** (*lemma*): Formal statement specified; proof still open.
 - **`strictPartitionExtension_infinite_of_finite`** (*lemma*): Formal statement specified; proof still open.
 - **`strictPartitionExtensionChain`** (*lemma*): Formal statement specified; proof still open.
@@ -51,6 +57,7 @@ Partial Lean 4 (v4.37.1) formalization establishing 10 Lean-verified declaration
 | `strictPartitionSeed` | Definition | Verified | `Quot.sound`, `propext` |
 | `IsStrictPartitionNumber` | Definition | Verified | `Classical.choice`, `Quot.sound`, `propext` |
 | `StrictPartitionExtension` | Definition | Verified | `Classical.choice`, `Quot.sound`, `propext` |
+| `strictPartitionExtension_certificate_erase` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
 | `divisibilityAntichain_of_subset` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
 | `divisibilityAntichain_insert` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
 | `coversBySubsetSums_insert` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
@@ -61,22 +68,29 @@ Partial Lean 4 (v4.37.1) formalization establishing 10 Lean-verified declaration
 | `strictPartitionPrefix_representation` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
 | `strictPartitionExtension_preserves` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
 | `strictPartitionExtension_bound` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
+| `strictPartitionExtension_of_admissible` | Lemma | Verified by Lean ✓ | `Classical.choice`, `Quot.sound`, `propext` |
+| `strictPartitionExtension_append` | Lemma | Draft included | run `lake build` |
 
 ## Remaining Open Goals
-
-### `strictPartitionExtension_finite_chains` (Lemma)
-```lean
-theorem strictPartitionExtension_finite_chains (n : ℕ) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
-```
 
 ### `strictPartitionExtension_finite_successors` (Lemma)
 ```lean
 theorem strictPartitionExtension_finite_successors (L U : ℕ) (s : Finset ℕ) : Set.Finite {p : Finset ℕ × ℕ | StrictPartitionExtension L U p.2 s p.1}
 ```
 
+### `strictPartitionExtension_chain_of_certificate` (Lemma)
+```lean
+theorem strictPartitionExtension_chain_of_certificate (A : Finset ℕ) (hpos : ∀ x ∈ A, 0 < x) (hval : ∀ x ∈ A, IsStrictPartitionNumber x) (hdis : Disjoint A strictPartitionSeed) (hanti : DivisibilityAntichain (strictPartitionSeed ∪ A)) (hbudget : ∀ x ∈ A, x ≤ 117 + (A.filter (fun y => y < x)).sum id) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ sets A.card = strictPartitionSeed ∪ A ∧ upper A.card = 168 + A.sum id ∧ ∀ k : ℕ, k < A.card → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
+```
+
 ### `strictPartitionChain_invariants` (Lemma)
 ```lean
 theorem strictPartitionChain_invariants (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ) (hseed : sets 0 = strictPartitionSeed) (hupper : upper 0 = 168) (hstep : ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) (k : ℕ) : (∀ a ∈ sets k, IsStrictPartitionNumber a) ∧ DivisibilityAntichain (sets k) ∧ CoversBySubsetSums (sets k) 52 (upper k) ∧ 168 + k ≤ upper k
+```
+
+### `strictPartitionExtension_finite_chains` (Lemma)
+```lean
+theorem strictPartitionExtension_finite_chains (n : ℕ) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
 ```
 
 ### `strictPartitionExtension_unbounded_successor` (Lemma)

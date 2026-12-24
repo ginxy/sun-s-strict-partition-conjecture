@@ -18,6 +18,33 @@ def IsStrictPartitionNumber (a : ℕ) : Prop := ∃ k : ℕ, strictPartitionCoun
 def StrictPartitionExtension (L U V : ℕ) (s t : Finset ℕ) : Prop := ∃ x : ℕ, 0 < x ∧ x ∉ s ∧ IsStrictPartitionNumber x ∧ (∀ a ∈ s, ¬ (a ∣ x) ∧ ¬ (x ∣ a)) ∧ L + x ≤ U + 1 ∧ t = insert x s ∧ V = U + x
 
 -- [Verified by Lean 4.37.1]
+theorem strictPartitionExtension_certificate_erase (A : Finset ℕ) (x : ℕ) (hx : x ∈ A) (hmax : ∀ y ∈ A, y ≤ x) (hbudget : ∀ y ∈ A, y ≤ 117 + (A.filter (fun z => z < y)).sum id) : (∀ y ∈ A.erase x, y ≤ 117 + ((A.erase x).filter (fun z => z < y)).sum id) ∧ x ≤ 117 + (A.erase x).sum id := by
+  constructor
+  · intro y hy
+    have hyA : y ∈ A := (Finset.mem_erase.mp hy).2
+    have heq : (A.erase x).filter (fun z => z < y) =
+        A.filter (fun z => z < y) := by
+      ext z
+      simp only [Finset.mem_filter, Finset.mem_erase]
+      constructor
+      · rintro ⟨⟨_, hz⟩, hzy⟩
+        exact ⟨hz, hzy⟩
+      · rintro ⟨hz, hzy⟩
+        exact ⟨⟨ne_of_lt (lt_of_lt_of_le hzy (hmax y hyA)), hz⟩, hzy⟩
+    rw [heq]
+    exact hbudget y hyA
+  · have heq : A.filter (fun z => z < x) = A.erase x := by
+      ext z
+      simp only [Finset.mem_filter, Finset.mem_erase]
+      constructor
+      · rintro ⟨hz, hzx⟩
+        exact ⟨ne_of_lt hzx, hz⟩
+      · rintro ⟨hne, hz⟩
+        exact ⟨hz, lt_of_le_of_ne (hmax z hz) hne⟩
+    rw [← heq]
+    exact hbudget x hx
+
+-- [Verified by Lean 4.37.1]
 theorem divisibilityAntichain_of_subset {s t : Finset ℕ} (hs : DivisibilityAntichain s) (ht : t ⊆ s) : DivisibilityAntichain t := by
   intro a ha b hb hab
   exact hs a (ht ha) b (ht hb) hab
@@ -260,17 +287,44 @@ theorem strictPartitionExtension_bound {L U V : ℕ} {s t : Finset ℕ} (h : Str
   rcases h with ⟨x, hx, _, _, _, hle, ht, hV⟩
   exact ⟨x, Finset.mem_Icc.mpr ⟨hx, by omega⟩, ht, hV⟩
 
+-- [Verified by Lean 4.37.1]
+theorem strictPartitionExtension_of_admissible (s : Finset ℕ) (U x : ℕ) (hx : 0 < x) (hv : IsStrictPartitionNumber x) (hc : ∀ a ∈ s, ¬ (a ∣ x) ∧ ¬ (x ∣ a)) (hb : x ≤ U - 51) (hu : 51 ≤ U) : StrictPartitionExtension 52 U (U + x) s (insert x s) := by
+  refine ⟨x, hx, ?_, hv, hc, ?_, rfl, rfl⟩
+  · intro h
+    exact (hc x h).1 (dvd_refl x)
+  · omega
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_append (n : ℕ) (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ) (hs : sets 0 = strictPartitionSeed) (hu : upper 0 = 168) (hstep : ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) (t : Finset ℕ) (V : ℕ) (hext : StrictPartitionExtension 52 (upper n) V (sets n) t) : ∃ (sets' : ℕ → Finset ℕ) (upper' : ℕ → ℕ), sets' 0 = strictPartitionSeed ∧ upper' 0 = 168 ∧ sets' (n + 1) = t ∧ upper' (n + 1) = V ∧ ∀ k : ℕ, k < n + 1 → StrictPartitionExtension 52 (upper' k) (upper' (k + 1)) (sets' k) (sets' (k + 1)) := by
+  have h0 : (0 : ℕ) ≠ n + 1 := by omega
+  refine ⟨fun i => if i = n + 1 then t else sets i,
+    fun i => if i = n + 1 then V else upper i, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa only [if_neg h0] using hs
+  · simpa only [if_neg h0] using hu
+  · exact if_pos rfl
+  · exact if_pos rfl
+  · intro k hk
+    have h : k ≠ n + 1 := by omega
+    by_cases he : k = n
+    · subst k
+      simpa only [if_neg h, if_pos rfl] using hext
+    · have h' : k + 1 ≠ n + 1 := by omega
+      simpa only [if_neg h, if_neg h'] using hstep k (by omega)
+
 /--
 Remaining Open Goals (not yet formally proved — commented so `lake build` verifies all proved declarations cleanly without `sorry`):
-
-• LEMMA `strictPartitionExtension_finite_chains`:
-theorem strictPartitionExtension_finite_chains (n : ℕ) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
 
 • LEMMA `strictPartitionExtension_finite_successors`:
 theorem strictPartitionExtension_finite_successors (L U : ℕ) (s : Finset ℕ) : Set.Finite {p : Finset ℕ × ℕ | StrictPartitionExtension L U p.2 s p.1}
 
+• LEMMA `strictPartitionExtension_chain_of_certificate`:
+theorem strictPartitionExtension_chain_of_certificate (A : Finset ℕ) (hpos : ∀ x ∈ A, 0 < x) (hval : ∀ x ∈ A, IsStrictPartitionNumber x) (hdis : Disjoint A strictPartitionSeed) (hanti : DivisibilityAntichain (strictPartitionSeed ∪ A)) (hbudget : ∀ x ∈ A, x ≤ 117 + (A.filter (fun y => y < x)).sum id) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ sets A.card = strictPartitionSeed ∪ A ∧ upper A.card = 168 + A.sum id ∧ ∀ k : ℕ, k < A.card → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
+
 • LEMMA `strictPartitionChain_invariants`:
 theorem strictPartitionChain_invariants (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ) (hseed : sets 0 = strictPartitionSeed) (hupper : upper 0 = 168) (hstep : ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) (k : ℕ) : (∀ a ∈ sets k, IsStrictPartitionNumber a) ∧ DivisibilityAntichain (sets k) ∧ CoversBySubsetSums (sets k) 52 (upper k) ∧ 168 + k ≤ upper k
+
+• LEMMA `strictPartitionExtension_finite_chains`:
+theorem strictPartitionExtension_finite_chains (n : ℕ) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
 
 • LEMMA `strictPartitionExtension_unbounded_successor`:
 theorem strictPartitionExtension_unbounded_successor (s : Finset ℕ) (U : ℕ) (h : ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = s ∧ upper 0 = U ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) : ∃ (t : Finset ℕ) (V : ℕ), StrictPartitionExtension 52 U V s t ∧ ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = t ∧ upper 0 = V ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))
