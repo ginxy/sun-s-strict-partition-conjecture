@@ -57,6 +57,35 @@ theorem strictPartitionExtension_certificate_insert_budget (A : Finset ℕ) (x :
     exact hbudget y h
 
 -- [Verified by Lean 4.37.1]
+theorem dyadic_pair_budget (B M x y : ℕ) (hB : 2 * M ≤ B) (hx : M ≤ x ∧ x < 2 * M) (hy : M ≤ y ∧ y < 2 * M) : x ≤ B ∧ y ≤ B + x ∧ 2 * (2 * M) ≤ B + x + y := by omega
+
+-- [Verified by Lean 4.37.1]
+theorem strictPartitionExtension_survivor_of_count (F C : Finset ℕ) (hcount : (∑ a ∈ F, (C.filter (fun x => a ∣ x)).card) < C.card) : ∃ x ∈ C, ∀ a ∈ F, ¬ (a ∣ x) := by
+  by_contra h
+  push_neg at h
+  have hsub : C ⊆ F.biUnion (fun a => C.filter fun x => a ∣ x) := by
+    intro x hx
+    obtain ⟨a, haF, hax⟩ := h x hx
+    exact Finset.mem_biUnion.mpr ⟨a, haF, Finset.mem_filter.mpr ⟨hx, hax⟩⟩
+  have hle1 : C.card ≤ (F.biUnion (fun a => C.filter fun x => a ∣ x)).card :=
+    Finset.card_le_card hsub
+  have hle2 : (F.biUnion (fun a => C.filter fun x => a ∣ x)).card ≤
+      ∑ a ∈ F, (C.filter fun x => a ∣ x).card := Finset.card_biUnion_le
+  omega
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_reverse_dvd_iff_zero (a x : ℕ) (hlt : a < x) : (x ∣ a) ↔ a = 0 := by
+  constructor
+  · intro hxa
+    by_contra ha
+    have hpos : 0 < a := Nat.pos_of_ne_zero ha
+    have hle : x ≤ a := Nat.le_of_dvd hpos hxa
+    omega
+  · intro ha
+    rw [ha]
+    exact dvd_zero x
+
+-- [Verified by Lean 4.37.1]
 theorem divisibilityAntichain_of_subset {s t : Finset ℕ} (hs : DivisibilityAntichain s) (ht : t ⊆ s) : DivisibilityAntichain t := by
   intro a ha b hb hab
   exact hs a (ht ha) b (ht hb) hab
@@ -275,6 +304,57 @@ theorem strictPartitionPrefix_verified : ∀ n ∈ Finset.Icc (1 : ℕ) 51, ∃ 
       (lt_trans (List.mem_range.mp hi) (by decide : 15 < 19)), he⟩
 
 -- [Verified by Lean 4.37.1]
+theorem dyadic_divisibility_antichain (M : ℕ) (s : Finset ℕ) (h : ∀ x ∈ s, M ≤ x ∧ x < 2 * M) : DivisibilityAntichain s := by
+  intro a ha b hb hne hd
+  obtain ⟨ha₁, ha₂⟩ := h a ha
+  obtain ⟨hb₁, hb₂⟩ := h b hb
+  obtain ⟨k, hk⟩ := hd
+  have hk₂ : 2 ≤ k := by
+    by_contra hlt
+    have hk' : k = 0 ∨ k = 1 := by omega
+    rcases hk' with hk0 | hk1
+    · rw [hk0, Nat.mul_zero] at hk; omega
+    · rw [hk1, Nat.mul_one] at hk; omega
+  have hmul : a * 2 ≤ a * k := Nat.mul_le_mul_left a hk₂
+  omega
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_strict_bounds (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) : 0 < x ∧ (∀ a ∈ strictPartitionSeed ∪ A, a < x) := by
+  have hS : 0 ≤ A.sum id := Nat.zero_le _
+  constructor
+  · omega
+  · intro a ha
+    have h1 := hsmall a ha
+    omega
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_zero_counterexample : (∀ a ∈ strictPartitionSeed ∪ ({0} : Finset ℕ), 2 * a ≤ 117 + ({0} : Finset ℕ).sum id) ∧ (117 + ({0} : Finset ℕ).sum id < 2 * 59) ∧ (∀ a ∈ strictPartitionSeed ∪ ({0} : Finset ℕ), ¬ (a ∣ 59)) ∧ ((59 : ℕ) ∣ 0) := by
+  simp [strictPartitionSeed]
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_union_zero_iff (A : Finset ℕ) : 0 ∉ strictPartitionSeed ∪ A ↔ 0 ∉ A := by
+  simp [strictPartitionSeed]
+
+-- [Verified by Lean 4.37.1]
+theorem strictPartitionExtension_half_budget_insert (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) (hb : x ≤ 117 + A.sum id) : ∀ a ∈ strictPartitionSeed ∪ insert x A, 2 * a ≤ 117 + (insert x A).sum id := by
+  by_cases hxA : x ∈ A
+  · rw [Finset.insert_eq_self.mpr hxA]
+    exact hsmall
+  · have hsum : (insert x A).sum id = A.sum id + x := by
+      rw [Finset.sum_insert hxA]
+      change x + A.sum id = A.sum id + x
+      omega
+    intro a ha
+    rw [hsum]
+    rcases Finset.mem_union.mp ha with has | hai
+    · have h := hsmall a (Finset.mem_union.mpr (Or.inl has))
+      omega
+    · rcases Finset.mem_insert.mp hai with rfl | haA
+      · omega
+      · have h := hsmall a (Finset.mem_union.mpr (Or.inr haA))
+        omega
+
+-- [Verified by Lean 4.37.1]
 theorem strictPartitionPrefix_representation (n : ℕ) (hn : 1 ≤ n) (hsmall : n ≤ 51) : ∃ t : Finset ℕ, (∀ a ∈ t, IsStrictPartitionNumber a) ∧ DivisibilityAntichain t ∧ t.sum id = n := by
   obtain ⟨t, ht, hanti, hsum⟩ :=
     strictPartitionPrefix_verified n (Finset.mem_Icc.mpr ⟨hn, hsmall⟩)
@@ -309,6 +389,35 @@ theorem strictPartitionExtension_certificate_insert_valid (A : Finset ℕ) (x : 
       tauto
     rw [heq]
     exact divisibilityAntichain_insert hanti hcompat
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_reverse_avoidance_iff (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) : (∀ a ∈ strictPartitionSeed ∪ A, ¬ (x ∣ a)) ↔ 0 ∉ A := by
+  constructor
+  · intro h h0
+    exact h 0 (by simp [h0]) (dvd_zero x)
+  · intro h0 a ha hxa
+    have halt : a < x := (half_budget_strict_bounds A x hsmall hx).2 a ha
+    have hazero : a = 0 := (half_budget_reverse_dvd_iff_zero a x halt).mp hxa
+    subst a
+    rcases Finset.mem_union.mp ha with hS | hA
+    · simp [strictPartitionSeed] at hS
+    · exact h0 hA
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_positive_and_larger (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) : 0 < x ∧ (∀ a ∈ A, a < x) := by
+  have h := half_budget_strict_bounds A x hsmall hx
+  constructor
+  · omega
+  · intro a ha
+    exact h.2 a (Finset.mem_union_right _ ha)
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_zero_obstruction : ∃ (A : Finset ℕ) (x : ℕ), (∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) ∧ 117 + A.sum id < 2 * x ∧ (∀ a ∈ strictPartitionSeed ∪ A, ¬ (a ∣ x)) ∧ 0 ∈ A := by
+  refine ⟨({0} : Finset ℕ), 59, ?_, ?_, ?_, ?_⟩
+  · exact half_budget_zero_counterexample.1
+  · exact half_budget_zero_counterexample.2.1
+  · exact half_budget_zero_counterexample.2.2.1
+  · exact Finset.mem_singleton.mpr rfl
 
 -- [Verified by Lean 4.37.1]
 theorem strictPartitionExtension_preserves {L U V : ℕ} {s t : Finset ℕ} (hext : StrictPartitionExtension L U V s t) (hvalues : ∀ a ∈ s, IsStrictPartitionNumber a) (hanti : DivisibilityAntichain s) (hcover : CoversBySubsetSums s L U) : (∀ a ∈ t, IsStrictPartitionNumber a) ∧ DivisibilityAntichain t ∧ CoversBySubsetSums t L V ∧ U + 1 ≤ V := by
@@ -374,6 +483,17 @@ theorem strictPartitionExtension_certificates_of_invariant (P : Finset ℕ → P
       ⟨hpos', hval', hdis', hanti', hbudget', hcard'⟩
     exact ⟨insert x A, hPins, hcard'.trans (congrArg Nat.succ hcard),
       hpos', hval', hdis', hanti', hbudget'⟩
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_pair_compat_iff (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) (havoid : ∀ a ∈ strictPartitionSeed ∪ A, ¬ (a ∣ x)) : (∀ a ∈ strictPartitionSeed ∪ A, ¬ (a ∣ x) ∧ ¬ (x ∣ a)) ↔ 0 ∉ A := by
+  constructor
+  · intro h
+    exact (half_budget_reverse_avoidance_iff A x hsmall hx).mp (fun a ha => (h a ha).2)
+  · intro h0 a ha
+    exact ⟨havoid a ha, (half_budget_reverse_avoidance_iff A x hsmall hx).mpr h0 a ha⟩
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_reverse_of_union_nonzero (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) (hzero : 0 ∉ strictPartitionSeed ∪ A) : ∀ a ∈ strictPartitionSeed ∪ A, ¬ (x ∣ a) := by exact (half_budget_reverse_avoidance_iff A x hsmall hx).mpr ((half_budget_union_zero_iff A).mp hzero)
 
 -- [Verified by Lean 4.37.1]
 theorem strictPartitionExtension_finite_successors (L U : ℕ) (s : Finset ℕ) : Set.Finite {p : Finset ℕ × ℕ | StrictPartitionExtension L U p.2 s p.1} := by
@@ -457,6 +577,12 @@ theorem strictPartitionExtension_chain_of_certificate (A : Finset ℕ) (hpos : �
         (hpos x hx) (hval x hx) hc (by omega) (by omega)
     exact strictPartitionExtension_append n sets upper hs hu hstep
       (strictPartitionSeed ∪ A) (168 + A.sum id) hext
+
+-- [Verified by Lean 4.37.1]
+theorem half_budget_zero_pair_incompatible : ¬ (∀ a ∈ strictPartitionSeed ∪ ({0} : Finset ℕ), ¬ (a ∣ 59) ∧ ¬ (59 ∣ a)) := by
+  intro h
+  have h0 : ¬ (0 ∣ 59) ∧ ¬ (59 ∣ 0) := h 0 (by simp)
+  exact h0.2 (dvd_zero 59)
 
 -- [Verified by Lean 4.37.1]
 theorem strictPartitionChain_invariants (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ) (hseed : sets 0 = strictPartitionSeed) (hupper : upper 0 = 168) (hstep : ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) (k : ℕ) : (∀ a ∈ sets k, IsStrictPartitionNumber a) ∧ DivisibilityAntichain (sets k) ∧ CoversBySubsetSums (sets k) 52 (upper k) ∧ 168 + k ≤ upper k := by
