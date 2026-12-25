@@ -1,6 +1,6 @@
 # sun-s-strict-partition-conjecture
 
-Lean 4 (v4.37.1) project on Sun’s Strict Partition Conjecture: every positive integer is a sum of distinct strict partition numbers forming a divisibility antichain. Proof remains open.
+Lean 4 formalization of Sun’s Strict Partition Conjecture, with verified representations for 1–168 and a machine-checked extension framework. The general conjecture remains unproved.
 
 > [!NOTE]
 > **Verification Status: Partial Progress** — `22` declaration(s) verified by Lean `4.37.1`, and `5` open goal(s) documented below.
@@ -17,38 +17,13 @@ Every positive integer can be expressed as a sum of strict partition numbers suc
 
 ## What Has Been Achieved
 
-Partial Lean 4 (v4.37.1) formalization establishing 22 Lean-verified declarations, with 5 remaining subgoals documented as open obligations.
+**Conjecture.** Zhi-Wei Sun’s Strict Partition Conjecture (April 14, 2023) asserts that every positive integer is a sum of distinct strict partition numbers (OEIS A000009), with no summand dividing another.
 
-### Lean-Verified Results
-- **`strictPartitionExtension_certificate_erase`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_certificate_insert_budget`** (*Lemma*): Checked by Lean 4.
-- **`divisibilityAntichain_of_subset`** (*Lemma*): Checked by Lean 4.
-- **`divisibilityAntichain_insert`** (*Lemma*): Checked by Lean 4.
-- **`coversBySubsetSums_insert`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionSeed_values`** (*Special case*): Checked by Lean 4.
-- **`strictPartitionSeed_antichain`** (*Special case*): Checked by Lean 4.
-- **`strictPartitionSeed_covers`** (*Special case*): Checked by Lean 4.
-- **`strictPartitionPrefix_verified`** (*Special case*): Checked by Lean 4.
-- **`strictPartitionPrefix_representation`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_certificate_insert_valid`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_preserves`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_bound`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_of_admissible`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_append`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_chain_truncate`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_certificates_of_invariant`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_finite_successors`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_chain_of_certificate`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionChain_invariants`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_finite_of_large_certificate`** (*Lemma*): Checked by Lean 4.
-- **`strictPartitionExtension_unbounded_successor`** (*Lemma*): Checked by Lean 4.
+**Machine-checked in Lean 4 v4.37.1.** The prefix lemmas establish representations for 1–51. The strict partition counts at indices 10–18 form a verified divisibility antichain whose subset sums cover 52–168. Together, these results establish the conjecture through 168.
 
-### Remaining Open Goals
-- **`strictPartitionExtension_finite_chains`** (*lemma*): Formal statement specified; proof still open.
-- **`strictPartitionExtension_infinite_of_finite`** (*lemma*): Formal statement specified; proof still open.
-- **`strictPartitionExtensionChain`** (*lemma*): Formal statement specified; proof still open.
-- **`strictPartitionTail_representation`** (*lemma*): Formal statement specified; proof still open.
-- **`sunStrictPartitionConjecture`** (*target*): Formal statement specified; proof still open.
+**Verified extension framework.** The lemmas establish antichain preservation under subsets and compatible insertions, interval expansion by subset sums, and certificate conditions for constructing finite extension chains. They also prove finite branching, chain extension and truncation, preservation of unbounded finite extendibility by some successor, and coverage growth along any infinite chain satisfying the hypotheses.
+
+**Open goals.** It remains to establish arbitrarily long finite chains from the seed, formalize the passage to an infinite chain, construct the required infinite extension chain, prove the general representation theorem for all n ≥ 52, and complete the conjecture. No uncompiled proof drafts are included.
 
 ## Exported Declarations (`FormalProof/Proofs.lean`)
 
