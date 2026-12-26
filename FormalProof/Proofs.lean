@@ -17,7 +17,7 @@ def IsStrictPartitionNumber (a : ℕ) : Prop := ∃ k : ℕ, strictPartitionCoun
 
 def StrictPartitionExtension (L U V : ℕ) (s t : Finset ℕ) : Prop := ∃ x : ℕ, 0 < x ∧ x ∉ s ∧ IsStrictPartitionNumber x ∧ (∀ a ∈ s, ¬ (a ∣ x) ∧ ¬ (x ∣ a)) ∧ L + x ≤ U + 1 ∧ t = insert x s ∧ V = U + x
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_certificate_erase (A : Finset ℕ) (x : ℕ) (hx : x ∈ A) (hmax : ∀ y ∈ A, y ≤ x) (hbudget : ∀ y ∈ A, y ≤ 117 + (A.filter (fun z => z < y)).sum id) : (∀ y ∈ A.erase x, y ≤ 117 + ((A.erase x).filter (fun z => z < y)).sum id) ∧ x ≤ 117 + (A.erase x).sum id := by
   constructor
   · intro y hy
@@ -44,7 +44,7 @@ theorem strictPartitionExtension_certificate_erase (A : Finset ℕ) (x : ℕ) (h
     rw [← heq]
     exact hbudget x hx
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_certificate_insert_budget (A : Finset ℕ) (x : ℕ) (hmax : ∀ y ∈ A, y < x) (hbudget : ∀ y ∈ A, y ≤ 117 + (A.filter (fun z => z < y)).sum id) (hx : x ≤ 117 + A.sum id) : ∀ y ∈ insert x A, y ≤ 117 + ((insert x A).filter (fun z => z < y)).sum id := by
   intro y hy
   rcases Finset.mem_insert.mp hy with h | h
@@ -56,10 +56,10 @@ theorem strictPartitionExtension_certificate_insert_budget (A : Finset ℕ) (x :
   · rw [Finset.filter_insert, if_neg (not_lt_of_ge (hmax y h).le)]
     exact hbudget y h
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem dyadic_pair_budget (B M x y : ℕ) (hB : 2 * M ≤ B) (hx : M ≤ x ∧ x < 2 * M) (hy : M ≤ y ∧ y < 2 * M) : x ≤ B ∧ y ≤ B + x ∧ 2 * (2 * M) ≤ B + x + y := by omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_survivor_of_count (F C : Finset ℕ) (hcount : (∑ a ∈ F, (C.filter (fun x => a ∣ x)).card) < C.card) : ∃ x ∈ C, ∀ a ∈ F, ¬ (a ∣ x) := by
   by_contra h
   push_neg at h
@@ -73,7 +73,7 @@ theorem strictPartitionExtension_survivor_of_count (F C : Finset ℕ) (hcount : 
       ∑ a ∈ F, (C.filter fun x => a ∣ x).card := Finset.card_biUnion_le
   omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem half_budget_reverse_dvd_iff_zero (a x : ℕ) (hlt : a < x) : (x ∣ a) ↔ a = 0 := by
   constructor
   · intro hxa
@@ -85,7 +85,7 @@ theorem half_budget_reverse_dvd_iff_zero (a x : ℕ) (hlt : a < x) : (x ∣ a) �
     rw [ha]
     exact dvd_zero x
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_large_divisor_cases (B a x : ℕ) (ha : 0 < a) (hl : a < x) (hu : x ≤ B) (hlarge : B < 4 * a) (hd : a ∣ x) : x = 2 * a ∨ x = 3 * a := by
   obtain ⟨k, rfl⟩ := hd
   have hk₁ : 1 < k := by
@@ -103,7 +103,7 @@ theorem strictPartitionExtension_large_divisor_cases (B a x : ℕ) (ha : 0 < a) 
   · exact Or.inl (Nat.mul_comm a 2)
   · exact Or.inr (Nat.mul_comm a 3)
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_mass_fresh (A C : Finset ℕ) (hmass : 117 + A.sum id < 117 + C.sum id) : ∃ x ∈ C, x ∉ A := by
   by_contra h
   have hsub : C ⊆ A := by
@@ -116,7 +116,7 @@ theorem strictPartitionExtension_mass_fresh (A C : Finset ℕ) (hmass : 117 + A.
       exact Nat.zero_le _)
   omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_minimal_compat (E : ℕ → Prop) (a x : ℕ) (ha : E a) (hx : E x) (hmina : ∀ d : ℕ, E d → d ∣ a → d = a) (hminx : ∀ d : ℕ, E d → d ∣ x → d = x) (hne : x ≠ a) : ¬ (a ∣ x) ∧ ¬ (x ∣ a) := by
   constructor
   · intro hd
@@ -124,7 +124,7 @@ theorem strictPartitionExtension_minimal_compat (E : ℕ → Prop) (a x : ℕ) (
   · intro hd
     exact hne (hmina x hx hd)
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExpansion (n b : ℕ) : (∏ i ∈ Finset.range n, (1 + b ^ (i + 1))) = ∑ t ∈ ((Finset.range n).image Nat.succ).powerset, b ^ (t.sum id) := by
   have he : (∏ i ∈ Finset.range n, (1 + b ^ (i + 1))) = ∏ i ∈ (Finset.range n).image Nat.succ, (1 + b ^ i) := by
     rw [Finset.prod_image Nat.succ_injective.injOn]
@@ -133,18 +133,113 @@ theorem strictPartitionExpansion (n b : ℕ) : (∏ i ∈ Finset.range n, (1 + b
   intro t ht
   exact Finset.prod_pow_eq_pow_sum t id b
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionFoldProduct (N b : ℕ) : N.fold (fun i _ a => a * (1 + b ^ (i+1))) 1 = ∏ i ∈ Finset.range N, (1 + b ^ (i+1)) := by
   induction N with
   | zero => simp
   | succ n ih => rw [Nat.fold_succ, Finset.prod_range_succ, ih]
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_digit_add (b u v : ℕ) (hs : ∀ k : ℕ, u / b ^ k % b + v / b ^ k % b < b) (k : ℕ) : (u + v) / b ^ k % b = u / b ^ k % b + v / b ^ k % b := by
+  have bp : 0 < b := (Nat.zero_le _).trans_lt (hs 0)
+  have aux (j : ℕ) : (u + v) / b ^ j = u / b ^ j + v / b ^ j := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      rw [pow_succ, ← Nat.div_div_eq_div_mul, ih, Nat.add_div]
+      · have h := hs j
+        rw [if_neg (by omega), Nat.add_zero, Nat.div_div_eq_div_mul, Nat.div_div_eq_div_mul]
+      · exact bp
+  rw [aux k, Nat.add_mod, Nat.mod_eq_of_lt (hs k)]
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_digit_shift (b u m k : ℕ) (hb : 0 < b) : u * b ^ m / b ^ k % b = if m ≤ k then u / b ^ (k - m) % b else 0 := by
+  by_cases h : m ≤ k
+  · rw [if_pos h]
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
+    rw [Nat.add_sub_cancel_left, pow_add, ← Nat.div_div_eq_div_mul, Nat.mul_div_cancel _ (pow_pos hb _)]
+  · rw [if_neg h]
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (show k + 1 ≤ m by omega)
+    rw [show u * b ^ (k + 1 + d) = (u * b ^ d * b) * b ^ k by rw [pow_add, pow_succ]; ring, Nat.mul_div_cancel _ (pow_pos hb _)]
+    simp
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_row_stable (P : ℕ → ℕ → ℕ) (hr : ∀ m k, P (m + 1) k = P m k + if m + 1 ≤ k then P m (k - (m + 1)) else 0) (m k : ℕ) (hk : k ≤ m) : P m k = P k k := by
+  induction m with
+  | zero =>
+    have : k = 0 := by omega
+    subst k
+    rfl
+  | succ m ih =>
+    by_cases he : k = m + 1
+    · subst k
+      rfl
+    rw [hr m k, if_neg (by omega : ¬ m + 1 ≤ k), Nat.add_zero]
+    exact ih (by omega)
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_row_mono (P : ℕ → ℕ → ℕ) (h0 : ∀ k, P 0 k = if k = 0 then 1 else 0) (hr : ∀ m k, P (m + 1) k = P m k + if m + 1 ≤ k then P m (k - (m + 1)) else 0) : Monotone (fun k => P k k) := by
+  have step (m k : ℕ) : P m k ≤ P (m + 1) (k + 1) := by
+    induction m generalizing k with
+    | zero =>
+      rw [hr 0 (k + 1), if_pos (by omega : 0 + 1 ≤ k + 1), Nat.add_sub_cancel]
+      omega
+    | succ m ih =>
+      have hi := ih k
+      have inc (j : ℕ) : P m j ≤ P (m + 1) j := by
+        rw [hr m j]
+        exact Nat.le_add_right _ _
+      rw [hr (m + 1) (k + 1), hr m k]
+      by_cases h : m + 1 ≤ k
+      · rw [if_pos (by omega : m + 1 + 1 ≤ k + 1), if_pos h, show k + 1 - (m + 1 + 1) = k - (m + 1) by omega]
+        exact Nat.add_le_add hi (inc _)
+      · rw [if_neg (by omega : ¬ m + 1 + 1 ≤ k + 1), if_neg h]
+        exact Nat.add_le_add_right hi _
+  exact monotone_nat_of_le_succ (fun k => step k k)
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_pair_mass (C : Finset ℕ) (x : ℕ) (h : ∀ y : ℕ, y ∈ C ∨ y = x → 117 < y → ∃ a ∈ C, ∃ b ∈ C, b < a ∧ a < y ∧ y ≤ a + 2 * b) : x ≤ 117 + C.sum id := by
+  have aux (y : ℕ) (hy : y ∈ C ∨ y = x) : y ≤ 117 + (C.filter (fun z => z < y)).sum id := by
+    induction y using Nat.strong_induction_on with
+    | ind y ih =>
+      by_cases small : y ≤ 117
+      · exact small.trans (Nat.le_add_right _ _)
+      obtain ⟨a, ha, b, hb, hba, hay, hbound⟩ := h y hy (by omega)
+      have prev := ih b (by omega) (Or.inl hb)
+      have hsub : insert a (insert b (C.filter (fun z => z < b))) ⊆ C.filter (fun z => z < y) := by
+        intro z hz
+        simp only [Finset.mem_insert, Finset.mem_filter] at hz ⊢
+        rcases hz with rfl | rfl | ⟨hz, hzb⟩
+        · exact ⟨ha, hay⟩
+        · exact ⟨hb, by omega⟩
+        · exact ⟨hz, by omega⟩
+      have hsum := Finset.sum_le_sum_of_subset (f := id) hsub
+      have hna : a ∉ insert b (C.filter (fun z => z < b)) := by
+        simp only [Finset.mem_insert, Finset.mem_filter]
+        omega
+      have hnb : b ∉ C.filter (fun z => z < b) := by simp
+      rw [Finset.sum_insert hna, Finset.sum_insert hnb, id_eq, id_eq] at hsum
+      exact le_trans (show y ≤ 117 + (a + (b + (C.filter (fun z => z < b)).sum id)) by omega) (Nat.add_le_add_left hsum 117)
+  exact (aux x (Or.inr rfl)).trans (Nat.add_le_add_left (Finset.sum_le_sum_of_subset (Finset.filter_subset _ C)) 117)
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_interval_card (B m : ℕ) (C : Finset ℕ) (hlower : ∀ x ∈ C, m ≤ x) (hsize : B < (C.card + 1) * m) : B < m + C.sum id := by
+  have hs : C.card * m ≤ C.sum id := by
+    calc
+      C.card * m = ∑ _x ∈ C, m := by simp
+      _ ≤ C.sum id := by
+        apply Finset.sum_le_sum
+        intro x hx
+        exact hlower x hx
+  rw [Nat.add_mul, Nat.one_mul] at hsize
+  omega
+
+-- [Proof draft included · run `lake build` to verify]
 theorem divisibilityAntichain_of_subset {s t : Finset ℕ} (hs : DivisibilityAntichain s) (ht : t ⊆ s) : DivisibilityAntichain t := by
   intro a ha b hb hab
   exact hs a (ht ha) b (ht hb) hab
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem divisibilityAntichain_insert {s : Finset ℕ} {x : ℕ} (hs : DivisibilityAntichain s) (hcompat : ∀ a ∈ s, ¬ (a ∣ x) ∧ ¬ (x ∣ a)) : DivisibilityAntichain (insert x s) := by
   intro a ha b hb hab
   rcases Finset.mem_insert.mp ha with hax | has
@@ -157,7 +252,7 @@ theorem divisibilityAntichain_insert {s : Finset ℕ} {x : ℕ} (hs : Divisibili
       exact (hcompat a has).1
     · exact hs a has b hbs hab
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem coversBySubsetSums_insert {s : Finset ℕ} {L U x : ℕ} (hcover : CoversBySubsetSums s L U) (hfresh : x ∉ s) (hoverlap : L + x ≤ U + 1) : CoversBySubsetSums (insert x s) L (U + x) := by
   intro n hnL hnU
   by_cases hn : n ≤ U
@@ -170,7 +265,7 @@ theorem coversBySubsetSums_insert {s : Finset ℕ} {L U x : ℕ} (hcover : Cover
     change x + (n - x) = n
     omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionSeed_values : (Finset.Icc 10 18).image strictPartitionCount = strictPartitionSeed := by
   let q : ℕ → ℕ → ℕ := Nat.rec (motive := fun _ => ℕ → ℕ)
     (fun n => if 0 = n then 1 else 0)
@@ -223,12 +318,12 @@ theorem strictPartitionSeed_values : (Finset.Icc 10 18).image strictPartitionCou
   simp only [Finset.image_insert, Finset.image_singleton, hq,
     strictPartitionSeed] <;> rfl
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionSeed_antichain : DivisibilityAntichain strictPartitionSeed := by
   unfold DivisibilityAntichain strictPartitionSeed
   decide
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionSeed_covers : CoversBySubsetSums strictPartitionSeed 52 168 := by
   -- Each set bit certifies a reachable subset sum.
   -- The mask was checked numerically. Lean compilation was unavailable.
@@ -271,7 +366,7 @@ theorem strictPartitionSeed_covers : CoversBySubsetSums strictPartitionSeed 52 1
   have h9 := step 10 h8 (by decide)
   simpa only [strictPartitionSeed, Finset.insert_empty] using cover h9 (by decide)
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionPrefix_verified : ∀ n ∈ Finset.Icc (1 : ℕ) 51, ∃ t ∈ ((Finset.range 19).image strictPartitionCount).powerset, DivisibilityAntichain t ∧ t.sum id = n := by
   let f : ℕ → ℕ → ℕ :=
     Nat.rec (motive := fun _ => ℕ → ℕ)
@@ -357,7 +452,7 @@ theorem strictPartitionPrefix_verified : ∀ n ∈ Finset.Icc (1 : ℕ) 51, ∃ 
     ⟨i, Finset.mem_range.mpr
       (lt_trans (List.mem_range.mp hi) (by decide : 15 < 19)), he⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem dyadic_divisibility_antichain (M : ℕ) (s : Finset ℕ) (h : ∀ x ∈ s, M ≤ x ∧ x < 2 * M) : DivisibilityAntichain s := by
   intro a ha b hb hne hd
   obtain ⟨ha₁, ha₂⟩ := h a ha
@@ -372,7 +467,7 @@ theorem dyadic_divisibility_antichain (M : ℕ) (s : Finset ℕ) (h : ∀ x ∈ 
   have hmul : a * 2 ≤ a * k := Nat.mul_le_mul_left a hk₂
   omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem half_budget_strict_bounds (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) : 0 < x ∧ (∀ a ∈ strictPartitionSeed ∪ A, a < x) := by
   have hS : 0 ≤ A.sum id := Nat.zero_le _
   constructor
@@ -381,11 +476,11 @@ theorem half_budget_strict_bounds (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈
     have h1 := hsmall a ha
     omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem half_budget_union_zero_iff (A : Finset ℕ) : 0 ∉ strictPartitionSeed ∪ A ↔ 0 ∉ A := by
   simp [strictPartitionSeed]
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_half_budget_insert (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) (hb : x ≤ 117 + A.sum id) : ∀ a ∈ strictPartitionSeed ∪ insert x A, 2 * a ≤ 117 + (insert x A).sum id := by
   by_cases hxA : x ∈ A
   · rw [Finset.insert_eq_self.mpr hxA]
@@ -404,7 +499,7 @@ theorem strictPartitionExtension_half_budget_insert (A : Finset ℕ) (x : ℕ) (
       · have h := hsmall a (Finset.mem_union.mpr (Or.inr haA))
         omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionCount_poly_decode (d b k : ℕ) (hb : 2 ^ d < b) (hk : k ≤ d) : (∏ i ∈ (Finset.range d).image Nat.succ, (1 + b ^ i)) / b ^ k % b = strictPartitionCount k := by
   let S (d : ℕ) := (Finset.range d).image Nat.succ
   let Z (d b : ℕ) := ∏ i ∈ S d, (1 + b ^ i)
@@ -494,7 +589,7 @@ theorem strictPartitionCount_poly_decode (d b k : ℕ) (hb : 2 ^ d < b) (hk : k 
     zero_add, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt ecard, el]
   rfl
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionCount_monotone : Monotone strictPartitionCount := by
   let S (k : ℕ) := (Finset.range k).image Nat.succ
   let T (k : ℕ) := (S k).powerset.filter (fun s : Finset ℕ => s.sum id = k)
@@ -563,7 +658,7 @@ theorem strictPartitionCount_monotone : Monotone strictPartitionCount := by
   · intro s hs t ht hst
     exact (recover s hs).symm.trans ((congrArg (fun u : Finset ℕ => insert (M u - 1) (u.erase (M u))) hst).trans (recover t ht))
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionCount_mono : Monotone strictPartitionCount := by
   apply monotone_nat_of_le_succ
   intro n
@@ -622,7 +717,7 @@ theorem strictPartitionCount_mono : Monotone strictPartitionCount := by
   · intro s hs t ht hst
     exact (hinv s hs).symm.trans (by rw [hst]; exact hinv t ht)
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionDigit (N k b : ℕ) (hk : k ≤ N) (hb : 2 ^ N < b) : strictPartitionCount k = (N.fold (fun i _ a => a * (1 + b ^ (i+1))) 1 / b ^ k) % b := by
   rw [strictPartitionFoldProduct, strictPartitionExpansion]
   let T := ((Finset.range N).image Nat.succ).powerset
@@ -686,7 +781,72 @@ theorem strictPartitionDigit (N k b : ℕ) (hk : k ≤ N) (hb : 2 ^ N < b) : str
   change strictPartitionCount k = T.sum f / b ^ k % b
   rw [he, Nat.add_mul_div_left _ _ (by positivity), Nat.div_eq_of_lt hl, zero_add, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hsmall, hM]
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionCount_linear_lower (B : ℕ) : B < strictPartitionCount (2 * B + 3) := by
+  let f : ℕ → Finset ℕ := fun i => {i + 1, 2 * B + 2 - i}
+  have h : (Finset.range (B + 1)).card ≤ strictPartitionCount (2 * B + 3) := by
+    unfold strictPartitionCount
+    apply Finset.card_le_card_of_injOn f
+    · intro i hi
+      have hi' := Finset.mem_range.mp hi
+      apply Finset.mem_filter.mpr
+      constructor
+      · apply Finset.mem_powerset.mpr
+        intro a ha
+        simp only [f, Finset.mem_insert, Finset.mem_singleton] at ha
+        rcases ha with rfl | rfl
+        · exact Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr (by omega), rfl⟩
+        · exact Finset.mem_image.mpr ⟨2 * B + 1 - i, Finset.mem_range.mpr (by omega), by omega⟩
+      · have hn : i + 1 ∉ ({2 * B + 2 - i} : Finset ℕ) := by
+          rw [Finset.mem_singleton]
+          omega
+        unfold f
+        rw [Finset.sum_insert hn, Finset.sum_singleton]
+        simp only [id_eq]
+        omega
+    · intro i hi j hj he
+      have hi' := Finset.mem_range.mp hi
+      have hj' := Finset.mem_range.mp hj
+      have hm : i + 1 ∈ f j := he ▸ (show i + 1 ∈ f i by simp [f])
+      simp only [f, Finset.mem_insert, Finset.mem_singleton] at hm
+      omega
+  rw [Finset.card_range] at h
+  exact h
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_digit_decode (P : ℕ → ℕ → ℕ) (h0 : ∀ k, P 0 k = if k = 0 then 1 else 0) (hr : ∀ m k, P (m + 1) k = P m k + if m + 1 ≤ k then P m (k - (m + 1)) else 0) (m b : ℕ) (hb : 2 ^ m < b) (k : ℕ) : (m.fold (fun i _ a => a * (1 + b ^ (i + 1))) 1) / b ^ k % b = P m k ∧ P m k ≤ 2 ^ m := by
+  induction m generalizing k with
+  | zero =>
+    have hb' : 1 < b := by simpa using hb
+    rw [h0]
+    cases k with
+    | zero => simp [Nat.fold, Nat.mod_eq_of_lt hb']
+    | succ k =>
+      have hp : 1 < b ^ (k + 1) := one_lt_pow₀ hb' (by omega)
+      simp [Nat.fold, Nat.div_eq_of_lt hp]
+  | succ m ih =>
+    rw [pow_succ] at hb
+    have hb' : 2 ^ m < b := by omega
+    have bp : 0 < b := by omega
+    let u : ℕ := m.fold (fun i _ a => a * (1 + b ^ (i + 1))) 1
+    have hu (j : ℕ) : u / b ^ j % b = P m j ∧ P m j ≤ 2 ^ m := ih hb' j
+    have hs (j : ℕ) : u / b ^ j % b + u * b ^ (m + 1) / b ^ j % b < b := by
+      rw [(hu j).1, strictPartitionExtension_digit_shift b u (m + 1) j bp]
+      have hj := (hu j).2
+      have hd := (hu (j - (m + 1))).2
+      split
+      · rw [(hu (j - (m + 1))).1]; omega
+      · omega
+    rw [Nat.fold_succ]
+    change u * (1 + b ^ (m + 1)) / b ^ k % b = P (m + 1) k ∧ P (m + 1) k ≤ 2 ^ (m + 1)
+    rw [mul_add, mul_one, strictPartitionExtension_digit_add b u _ hs k, (hu k).1, strictPartitionExtension_digit_shift b u (m + 1) k bp, hr, pow_succ]
+    have hk := (hu k).2
+    have hd := (hu (k - (m + 1))).2
+    split
+    · rw [(hu (k - (m + 1))).1]; omega
+    · omega
+
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionPrefix_representation (n : ℕ) (hn : 1 ≤ n) (hsmall : n ≤ 51) : ∃ t : Finset ℕ, (∀ a ∈ t, IsStrictPartitionNumber a) ∧ DivisibilityAntichain t ∧ t.sum id = n := by
   obtain ⟨t, ht, hanti, hsum⟩ :=
     strictPartitionPrefix_verified n (Finset.mem_Icc.mpr ⟨hn, hsmall⟩)
@@ -695,7 +855,7 @@ theorem strictPartitionPrefix_representation (n : ℕ) (hn : 1 ≤ n) (hsmall : 
   obtain ⟨k, _, hk⟩ := Finset.mem_image.mp (Finset.mem_powerset.mp ht ha)
   exact ⟨k, hk⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_certificate_insert_valid (A : Finset ℕ) (x : ℕ) (hpos : ∀ y ∈ A, 0 < y) (hval : ∀ y ∈ A, IsStrictPartitionNumber y) (hdis : Disjoint A strictPartitionSeed) (hanti : DivisibilityAntichain (strictPartitionSeed ∪ A)) (hbudget : ∀ y ∈ A, y ≤ 117 + (A.filter (fun z => z < y)).sum id) (hxpos : 0 < x) (hxval : IsStrictPartitionNumber x) (hmax : ∀ y ∈ A, y < x) (hcompat : ∀ y ∈ strictPartitionSeed ∪ A, ¬ (y ∣ x) ∧ ¬ (x ∣ y)) (hx : x ≤ 117 + A.sum id) : (∀ y ∈ insert x A, 0 < y) ∧ (∀ y ∈ insert x A, IsStrictPartitionNumber y) ∧ Disjoint (insert x A) strictPartitionSeed ∧ DivisibilityAntichain (strictPartitionSeed ∪ insert x A) ∧ (∀ y ∈ insert x A, y ≤ 117 + ((insert x A).filter (fun z => z < y)).sum id) ∧ (insert x A).card = A.card + 1 := by
   have hseed : x ∉ strictPartitionSeed := by
     intro h
@@ -722,7 +882,7 @@ theorem strictPartitionExtension_certificate_insert_valid (A : Finset ℕ) (x : 
     rw [heq]
     exact divisibilityAntichain_insert hanti hcompat
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem half_budget_reverse_avoidance_iff (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) : (∀ a ∈ strictPartitionSeed ∪ A, ¬ (x ∣ a)) ↔ 0 ∉ A := by
   constructor
   · intro h h0
@@ -735,7 +895,7 @@ theorem half_budget_reverse_avoidance_iff (A : Finset ℕ) (x : ℕ) (hsmall : �
     · simp [strictPartitionSeed] at hS
     · exact h0 hA
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem half_budget_positive_and_larger (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) : 0 < x ∧ (∀ a ∈ A, a < x) := by
   have h := half_budget_strict_bounds A x hsmall hx
   constructor
@@ -743,7 +903,7 @@ theorem half_budget_positive_and_larger (A : Finset ℕ) (x : ℕ) (hsmall : ∀
   · intro a ha
     exact h.2 a (Finset.mem_union_right _ ha)
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionCount_mod_decode (d b k : ℕ) (hb : 2 ^ d < b) (hk : k ≤ d) : (@Nat.rec (fun _ => ℕ) (1 % b ^ (d+1)) (fun i p => p * (1 + b ^ (i+1)) % b ^ (d+1)) d) / b ^ k % b = strictPartitionCount k := by
   let m := b ^ (d+1)
   have enc (j : ℕ) : (@Nat.rec (fun _ => ℕ) (1 % m) (fun i p => p * (1 + b ^ (i+1)) % m) j) = (∏ i ∈ Finset.range j, (1 + b ^ (i+1))) % m := by
@@ -760,7 +920,145 @@ theorem strictPartitionCount_mod_decode (d b k : ℕ) (hb : 2 ^ d < b) (hk : k �
   change (@Nat.rec (fun _ => ℕ) (1 % m) (fun i p => p * (1 + b ^ (i+1)) % m) d) / b^k % b = _
   rw [enc, ← Nat.mod_mul_right_div_self, Nat.mod_mod_of_dvd _ hd, Nat.mod_mul_right_div_self]
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionCount_list_digits (N b : ℕ) (hb : 2 ^ N < b) : (List.range (N + 1)).map strictPartitionCount = (List.range (N + 1)).map (fun k => (N.fold (fun i _ a => a * (1 + b ^ (i+1))) 1 / b ^ k) % b) := by
+  apply List.map_congr_left
+  intro k hk
+  exact strictPartitionDigit N k b (Nat.le_of_lt_succ (List.mem_range.mp hk)) hb
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionCount_minimal_prefix (N : ℕ) (L : List ℕ) (hL : L = (List.range (N + 1)).map strictPartitionCount) (x : ℕ) : x ∈ (L.filter (fun a => decide (46 < a) && decide (∀ s ∈ strictPartitionSeed, ¬ s ∣ a) && L.all (fun d => decide (46 < d → d ∣ a → d = a)))).toFinset ↔ x ≤ strictPartitionCount N ∧ 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x) := by
+  have hmem (y : ℕ) : y ∈ L ↔ y ≤ strictPartitionCount N ∧ IsStrictPartitionNumber y := by
+    rw [hL, List.mem_map]
+    constructor
+    · rintro ⟨k, hk, rfl⟩
+      exact ⟨strictPartitionCount_mono (Nat.le_of_lt_succ (List.mem_range.mp hk)), k, rfl⟩
+    · rintro ⟨hy, k, rfl⟩
+      rcases le_total k N with h | h
+      · exact ⟨k, List.mem_range.mpr (Nat.lt_succ_of_le h), rfl⟩
+      · exact ⟨N, List.mem_range.mpr (Nat.lt_succ_self N), le_antisymm (strictPartitionCount_mono h) hy⟩
+  simp only [List.mem_toFinset, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
+  constructor
+  · rintro ⟨hx, ⟨h46, hs⟩, hd⟩
+    obtain ⟨hle, hv⟩ := (hmem x).mp hx
+    refine ⟨hle, h46, hv, hs, ?_⟩
+    intro d hd46 hdv hdiv
+    exact hd d ((hmem d).mpr ⟨(Nat.le_of_dvd (by omega : 0 < x) hdiv).trans hle, hdv⟩) hd46 hdiv
+  · rintro ⟨hle, h46, hv, hs, hd⟩
+    refine ⟨(hmem x).mpr ⟨hle, hv⟩, ⟨h46, hs⟩, ?_⟩
+    intro d hdm hd46 hdiv
+    exact hd d hd46 ((hmem d).mp hdm).2 hdiv
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_diag_eq_count (P : ℕ → ℕ → ℕ) (h0 : ∀ k, P 0 k = if k = 0 then 1 else 0) (hr : ∀ m k, P (m + 1) k = P m k + if m + 1 ≤ k then P m (k - (m + 1)) else 0) (k : ℕ) : P k k = strictPartitionCount k := by
+  let b : ℕ := 2 ^ k + 1
+  have hb : 2 ^ k < b := by
+    dsimp only [b]
+    omega
+  have hdec : k.fold (fun i x a => a * (1 + b ^ (i + 1))) 1 / b ^ k % b = P k k :=
+    (strictPartitionExtension_digit_decode P h0 hr k b hb k).1
+  have hfold : k.fold (fun i x a => a * (1 + b ^ (i + 1))) 1 = ∏ i ∈ Finset.range k, (1 + b ^ (i + 1)) :=
+    strictPartitionFoldProduct k b
+  have himg : (∏ i ∈ Finset.image Nat.succ (Finset.range k), (1 + b ^ i)) =
+      ∏ i ∈ Finset.range k, (1 + b ^ (i + 1)) :=
+    Finset.prod_image (fun x _ y _ hxy => by omega)
+  have hpoly : (∏ i ∈ Finset.image Nat.succ (Finset.range k), (1 + b ^ i)) / b ^ k % b = strictPartitionCount k :=
+    strictPartitionCount_poly_decode k b k hb (Nat.le_refl k)
+  rw [hfold, ← himg] at hdec
+  exact hdec.symm.trans hpoly
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionCount_index_minimal_iff (u : ℕ) : (46 < strictPartitionCount u ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ strictPartitionCount u) ∧ (∀ v : ℕ, v < u → 46 < strictPartitionCount v → strictPartitionCount v ∣ strictPartitionCount u → strictPartitionCount v = strictPartitionCount u)) ↔ (46 < strictPartitionCount u ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ strictPartitionCount u) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ strictPartitionCount u → d = strictPartitionCount u)) := by
+  constructor
+  · rintro ⟨h46, hseed, hidx⟩
+    refine ⟨h46, hseed, ?_⟩
+    intro d hd46 hdsp hdvd
+    rcases hdsp with ⟨v, hv⟩
+    rw [← hv] at hd46 hdvd ⊢
+    by_cases hlt : v < u
+    · exact hidx v hlt hd46 hdvd
+    · have hge : u ≤ v := by omega
+      have hmono : strictPartitionCount u ≤ strictPartitionCount v := strictPartitionCount_mono hge
+      have hle : strictPartitionCount v ≤ strictPartitionCount u := Nat.le_of_dvd (by omega) hdvd
+      omega
+  · rintro ⟨h46, hseed, hmin⟩
+    refine ⟨h46, hseed, ?_⟩
+    intro v _ hv46 hdvd
+    exact hmin (strictPartitionCount v) hv46 ⟨v, rfl⟩ hdvd
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_minimal_eligible_divisor (x : ℕ) (hx : 46 < x) (hsp : IsStrictPartitionNumber x) (hseed : ∀ s ∈ strictPartitionSeed, ¬ s ∣ x) : ∃ d : ℕ, d ∣ x ∧ 46 < d ∧ IsStrictPartitionNumber d ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ d) ∧ (∀ e : ℕ, 46 < e → IsStrictPartitionNumber e → e ∣ d → e = d) := by
+  have hall : ∀ n y : ℕ, y ≤ n → 46 < y → IsStrictPartitionNumber y →
+      (∀ s ∈ strictPartitionSeed, ¬ s ∣ y) →
+      ∃ d : ℕ, d ∣ y ∧ 46 < d ∧ IsStrictPartitionNumber d ∧
+        (∀ s ∈ strictPartitionSeed, ¬ s ∣ d) ∧
+        (∀ e : ℕ, 46 < e → IsStrictPartitionNumber e → e ∣ d → e = d) := by
+    intro n
+    induction n with
+    | zero =>
+      intro y hyn hy46 _ _
+      omega
+    | succ n ih =>
+      intro y hyn hy46 hysp hyseed
+      by_cases hle : y ≤ n
+      · exact ih y hle hy46 hysp hyseed
+      · by_cases hex : ∃ e : ℕ, 46 < e ∧ IsStrictPartitionNumber e ∧ e ∣ y ∧ e < y
+        · rcases hex with ⟨e, he46, hesp, hedvd, helty⟩
+          have hen : e ≤ n := by omega
+          have heseed : ∀ s ∈ strictPartitionSeed, ¬ s ∣ e :=
+            fun s hs hse => hyseed s hs (dvd_trans hse hedvd)
+          rcases ih e hen he46 hesp heseed with ⟨d, hde, hd46, hdsp, hdseed, hdmin⟩
+          exact ⟨d, dvd_trans hde hedvd, hd46, hdsp, hdseed, hdmin⟩
+        · refine ⟨y, dvd_refl y, hy46, hysp, hyseed, ?_⟩
+          intro e he46 hesp hedvd
+          have heley : e ≤ y := Nat.le_of_dvd (by omega) hedvd
+          by_contra hne
+          exact hex ⟨e, he46, hesp, hedvd, by omega⟩
+  exact hall x x (Nat.le_refl x) hx hsp hseed
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_digit_bounds_of_prefix_pairs (hp : ∀ P : ℕ → ℕ → ℕ, (∀ k, P 0 k = if k = 0 then 1 else 0) → (∀ m k, P (m + 1) k = P m k + if m + 1 ≤ k then P m (k - (m + 1)) else 0) → ∀ k : ℕ, 117 < P k k → ∃ i j : ℕ, j < i ∧ i < k ∧ P j j < P i i ∧ P i i < P k k ∧ P k k ≤ P i i + 2 * P j j ∧ ∀ u : ℕ, u = i ∨ u = j → 46 < P u u ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ P u u) ∧ (∀ v : ℕ, v < u → 46 < P v v → P v v ∣ P u u → P v v = P u u)) (n b t : ℕ) (L : List ℕ) (x : ℕ) (hb : b = 2 ^ (n + 1) + 1) (ht : t = (n + 1).fold (fun i _ a => a * (1 + b ^ (i + 1))) 1) (hL : L = (List.range (n + 1)).map (fun k => t / b ^ k % b)) (hx : x = t / b ^ (n + 1) % b) (hlarge : 9329 < x) : x ≤ 117 + (L.filter (fun a => decide (46 < a) && decide (∀ s ∈ strictPartitionSeed, ¬ s ∣ a) && L.all (fun d => decide (46 < d → d ∣ a → d = a)))).toFinset.sum id := by
+  let P : ℕ → ℕ → ℕ := Nat.rec (motive := fun _ => ℕ → ℕ) (fun k => if k = 0 then 1 else 0) (fun m p k => p k + if m + 1 ≤ k then p (k - (m + 1)) else 0)
+  have h0 : ∀ k, P 0 k = if k = 0 then 1 else 0 := fun _ => rfl
+  have hr : ∀ m k, P (m + 1) k = P m k + if m + 1 ≤ k then P m (k - (m + 1)) else 0 := fun _ _ => rfl
+  have hb' : 2 ^ (n + 1) < b := by omega
+  have hdec (k : ℕ) (hk : k ≤ n + 1) : t / b ^ k % b = P k k := by
+    rw [ht]
+    exact (strictPartitionExtension_digit_decode P h0 hr (n + 1) b hb' k).1.trans (strictPartitionExtension_row_stable P hr (n + 1) k hk)
+  have hmem (d : ℕ) : d ∈ L ↔ ∃ k : ℕ, k < n + 1 ∧ P k k = d := by
+    rw [hL]
+    simp only [List.mem_map, List.mem_range]
+    constructor
+    · rintro ⟨k, hk, he⟩
+      exact ⟨k, hk, (hdec k hk.le).symm.trans he⟩
+    · rintro ⟨k, hk, he⟩
+      exact ⟨k, hk, (hdec k hk.le).trans he⟩
+  let C := (L.filter (fun a => decide (46 < a) && decide (∀ s ∈ strictPartitionSeed, ¬ s ∣ a) && L.all (fun d => decide (46 < d → d ∣ a → d = a)))).toFinset
+  change x ≤ 117 + C.sum id
+  apply strictPartitionExtension_pair_mass
+  intro y hy hyb
+  obtain ⟨k, hk, he⟩ : ∃ k : ℕ, k ≤ n + 1 ∧ P k k = y := by
+    rcases hy with hy | hy
+    · have hyl : y ∈ L := (List.mem_filter.mp (List.mem_toFinset.mp hy)).1
+      obtain ⟨k, hk, he⟩ := (hmem y).mp hyl
+      exact ⟨k, hk.le, he⟩
+    · exact ⟨n + 1, le_rfl, (hdec (n + 1) le_rfl).symm.trans (hx.symm.trans hy.symm)⟩
+  subst y
+  obtain ⟨i, j, hji, hik, hl, hg, hbound, helig⟩ := hp P h0 hr k hyb
+  have hgood (u : ℕ) (hu : u = i ∨ u = j) : P u u ∈ C := by
+    obtain ⟨ha, hs, hd⟩ := helig u hu
+    have hu' : u < n + 1 := by omega
+    simp only [C, List.mem_toFinset, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
+    refine ⟨(hmem _).mpr ⟨u, hu', rfl⟩, ⟨ha, hs⟩, ?_⟩
+    intro d hdL hd46 hdvd
+    obtain ⟨v, hv, he⟩ := (hmem d).mp hdL
+    subst d
+    by_cases hvu : v < u
+    · exact hd v hvu hd46 hdvd
+    · exact Nat.le_antisymm (Nat.le_of_dvd (by omega : 0 < P u u) hdvd) (strictPartitionExtension_row_mono P h0 hr (show u ≤ v by omega))
+  exact ⟨P i i, hgood i (Or.inl rfl), P j j, hgood j (Or.inr rfl), hl, hg, hbound⟩
+
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_preserves {L U V : ℕ} {s t : Finset ℕ} (hext : StrictPartitionExtension L U V s t) (hvalues : ∀ a ∈ s, IsStrictPartitionNumber a) (hanti : DivisibilityAntichain s) (hcover : CoversBySubsetSums s L U) : (∀ a ∈ t, IsStrictPartitionNumber a) ∧ DivisibilityAntichain t ∧ CoversBySubsetSums t L V ∧ U + 1 ≤ V := by
   obtain ⟨x, hx, hfresh, hval, hcompat, hoverlap, rfl, rfl⟩ := hext
   refine ⟨?_, divisibilityAntichain_insert hanti hcompat,
@@ -771,19 +1069,19 @@ theorem strictPartitionExtension_preserves {L U V : ℕ} {s t : Finset ℕ} (hex
     · exact hvalues a ha
   · omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_bound {L U V : ℕ} {s t : Finset ℕ} (h : StrictPartitionExtension L U V s t) : ∃ x ∈ Finset.Icc 1 (U + 1 - L), t = insert x s ∧ V = U + x := by
   rcases h with ⟨x, hx, _, _, _, hle, ht, hV⟩
   exact ⟨x, Finset.mem_Icc.mpr ⟨hx, by omega⟩, ht, hV⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_of_admissible (s : Finset ℕ) (U x : ℕ) (hx : 0 < x) (hv : IsStrictPartitionNumber x) (hc : ∀ a ∈ s, ¬ (a ∣ x) ∧ ¬ (x ∣ a)) (hb : x ≤ U - 51) (hu : 51 ≤ U) : StrictPartitionExtension 52 U (U + x) s (insert x s) := by
   refine ⟨x, hx, ?_, hv, hc, ?_, rfl, rfl⟩
   · intro h
     exact (hc x h).1 (dvd_refl x)
   · omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_append (n : ℕ) (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ) (hs : sets 0 = strictPartitionSeed) (hu : upper 0 = 168) (hstep : ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) (t : Finset ℕ) (V : ℕ) (hext : StrictPartitionExtension 52 (upper n) V (sets n) t) : ∃ (sets' : ℕ → Finset ℕ) (upper' : ℕ → ℕ), sets' 0 = strictPartitionSeed ∧ upper' 0 = 168 ∧ sets' (n + 1) = t ∧ upper' (n + 1) = V ∧ ∀ k : ℕ, k < n + 1 → StrictPartitionExtension 52 (upper' k) (upper' (k + 1)) (sets' k) (sets' (k + 1)) := by
   let sets' (i : ℕ) := if i = n + 1 then t else sets i
   let upper' (i : ℕ) := if i = n + 1 then V else upper i
@@ -806,11 +1104,11 @@ theorem strictPartitionExtension_append (n : ℕ) (sets : ℕ → Finset ℕ) (u
   · rw [heq, hV, ht]
     exact hext
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_chain_truncate (m n : ℕ) (hn : n ≤ m) (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ) (hs : sets 0 = strictPartitionSeed) (hu : upper 0 = 168) (hstep : ∀ k : ℕ, k < m → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) : ∃ (sets' : ℕ → Finset ℕ) (upper' : ℕ → ℕ), sets' 0 = strictPartitionSeed ∧ upper' 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper' k) (upper' (k + 1)) (sets' k) (sets' (k + 1)) := by
   exact ⟨sets, upper, hs, hu, fun k hk => hstep k (lt_of_lt_of_le hk hn)⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_certificates_of_invariant (P : Finset ℕ → Prop) (hbase : P ∅) (hnext : ∀ A : Finset ℕ, P A → ∃ x : ℕ, 0 < x ∧ IsStrictPartitionNumber x ∧ (∀ y ∈ A, y < x) ∧ (∀ y ∈ strictPartitionSeed ∪ A, ¬ (y ∣ x) ∧ ¬ (x ∣ y)) ∧ x ≤ 117 + A.sum id ∧ P (insert x A)) (n : ℕ) : ∃ A : Finset ℕ, P A ∧ A.card = n ∧ (∀ x ∈ A, 0 < x) ∧ (∀ x ∈ A, IsStrictPartitionNumber x) ∧ Disjoint A strictPartitionSeed ∧ DivisibilityAntichain (strictPartitionSeed ∪ A) ∧ (∀ x ∈ A, x ≤ 117 + (A.filter (fun y => y < x)).sum id) := by
   induction n with
   | zero =>
@@ -825,7 +1123,7 @@ theorem strictPartitionExtension_certificates_of_invariant (P : Finset ℕ → P
     exact ⟨insert x A, hPins, hcard'.trans (congrArg Nat.succ hcard),
       hpos', hval', hdis', hanti', hbudget'⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem half_budget_pair_compat_iff (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) (havoid : ∀ a ∈ strictPartitionSeed ∪ A, ¬ (a ∣ x)) : (∀ a ∈ strictPartitionSeed ∪ A, ¬ (a ∣ x) ∧ ¬ (x ∣ a)) ↔ 0 ∉ A := by
   constructor
   · intro h
@@ -833,10 +1131,10 @@ theorem half_budget_pair_compat_iff (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a �
   · intro h0 a ha
     exact ⟨havoid a ha, (half_budget_reverse_avoidance_iff A x hsmall hx).mpr h0 a ha⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem half_budget_reverse_of_union_nonzero (A : Finset ℕ) (x : ℕ) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hx : 117 + A.sum id < 2 * x) (hzero : 0 ∉ strictPartitionSeed ∪ A) : ∀ a ∈ strictPartitionSeed ∪ A, ¬ (x ∣ a) := by exact (half_budget_reverse_avoidance_iff A x hsmall hx).mpr ((half_budget_union_zero_iff A).mp hzero)
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_minimal_anchor : ∃ A : Finset ℕ, A.card = 11 ∧ 117 + A.sum id = 9329 ∧ (∀ x ∈ A, 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x)) ∧ (∀ x ∈ A, x ≤ 117 + (A.filter (fun y => y < x)).sum id) := by
   let A₀ : Finset ℕ := {89,104,122,142,222,296,668,982,1113,1816,3658}
   let v : ℕ → ℕ := fun k => (@Nat.rec (fun _ => ℕ) (1 % (2^51) ^ 51) (fun i p => p * (1 + (2^51) ^ (i+1)) % (2^51) ^ 51) 50) / (2^51) ^ k % (2^51)
@@ -866,7 +1164,84 @@ theorem strictPartitionExtension_minimal_anchor : ∃ A : Finset ℕ, A.card = 1
     have hle := Nat.le_of_dvd (show 0 < x by omega) hdx
     omega
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_mass_at_jump (n B : ℕ) (L : List ℕ) (hL : L = (List.range (n + 1)).map strictPartitionCount) (hlo : strictPartitionCount n ≤ B) (hhi : B < strictPartitionCount (n + 1)) : (∃ C : Finset ℕ, B < 117 + C.sum id ∧ ∀ x ∈ C, x ≤ B ∧ 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x)) ↔ B < 117 + (L.filter (fun a => decide (46 < a) && decide (∀ s ∈ strictPartitionSeed, ¬ s ∣ a) && L.all (fun d => decide (46 < d → d ∣ a → d = a)))).toFinset.sum id := by
+  have hm := strictPartitionCount_minimal_prefix n L hL
+  constructor
+  · rintro ⟨C, hc, hC⟩
+    refine lt_of_lt_of_le hc (Nat.add_le_add (le_refl 117) (Finset.sum_le_sum_of_subset ?_))
+    intro x hx
+    obtain ⟨hxb, h46, hq, hs, hd⟩ := hC x hx
+    have hxq : x ≤ strictPartitionCount n := by
+      obtain ⟨k, hk⟩ := hq
+      have hkn : k ≤ n := by
+        by_contra! hnk
+        have hle := strictPartitionCount_mono (show n + 1 ≤ k by omega)
+        omega
+      rw [← hk]
+      exact strictPartitionCount_mono hkn
+    exact (hm x).mpr ⟨hxq, h46, hq, hs, hd⟩
+  · intro h
+    refine ⟨_, h, ?_⟩
+    intro x hx
+    have hx' := (hm x).mp hx
+    exact ⟨hx'.1.trans hlo, hx'.2⟩
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_prefix_pairs_of_minimal_value_pairs (hgap : ∀ k : ℕ, 117 < strictPartitionCount k → ∃ a b : ℕ, b < a ∧ a < strictPartitionCount k ∧ strictPartitionCount k ≤ a + 2 * b ∧ (46 < a ∧ IsStrictPartitionNumber a ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ a) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ a → d = a)) ∧ (46 < b ∧ IsStrictPartitionNumber b ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ b) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ b → d = b))) (P : ℕ → ℕ → ℕ) (h0 : ∀ k, P 0 k = if k = 0 then 1 else 0) (hr : ∀ m k, P (m + 1) k = P m k + if m + 1 ≤ k then P m (k - (m + 1)) else 0) (k : ℕ) (hy : 117 < P k k) : ∃ i j : ℕ, j < i ∧ i < k ∧ P j j < P i i ∧ P i i < P k k ∧ P k k ≤ P i i + 2 * P j j ∧ ∀ u : ℕ, u = i ∨ u = j → 46 < P u u ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ P u u) ∧ (∀ v : ℕ, v < u → 46 < P v v → P v v ∣ P u u → P v v = P u u) := by
+  have hdiag : ∀ n : ℕ, P n n = strictPartitionCount n :=
+    strictPartitionExtension_diag_eq_count P h0 hr
+  have hk : 117 < strictPartitionCount k := by
+    rw [← hdiag k]
+    exact hy
+  rcases hgap k hk with ⟨a, b, hba, hak, hsum, ⟨ha46, hasp, haseed, hamin⟩, ⟨hb46, hbsp, hbseed, hbmin⟩⟩
+  rcases hasp with ⟨i, hi⟩
+  rcases hbsp with ⟨j, hj⟩
+  have hji : j < i := by
+    by_contra hnot
+    have hle : strictPartitionCount i ≤ strictPartitionCount j := strictPartitionCount_mono (Nat.le_of_not_lt hnot)
+    omega
+  have hik : i < k := by
+    by_contra hnot
+    have hle : strictPartitionCount k ≤ strictPartitionCount i := strictPartitionCount_mono (Nat.le_of_not_lt hnot)
+    omega
+  refine ⟨i, j, hji, hik, ?_, ?_, ?_, ?_⟩
+  · rw [hdiag j, hdiag i, hj, hi]
+    exact hba
+  · rw [hdiag i, hdiag k, hi]
+    exact hak
+  · rw [hdiag k, hdiag i, hdiag j, hi, hj]
+    exact hsum
+  · intro u hu
+    rcases hu with hui | huj
+    · rw [hui]
+      refine ⟨?_, ?_, ?_⟩
+      · rw [hdiag i, hi]
+        exact ha46
+      · intro s hs hdvd
+        rw [hdiag i, hi] at hdvd
+        exact haseed s hs hdvd
+      · intro v _ hv46 hdvd
+        have hvv : P v v = strictPartitionCount v := hdiag v
+        have hii : P i i = a := (hdiag i).trans hi
+        rw [hvv] at hv46
+        rw [hvv, hii] at hdvd ⊢
+        exact hamin (strictPartitionCount v) hv46 ⟨v, rfl⟩ hdvd
+    · rw [huj]
+      refine ⟨?_, ?_, ?_⟩
+      · rw [hdiag j, hj]
+        exact hb46
+      · intro s hs hdvd
+        rw [hdiag j, hj] at hdvd
+        exact hbseed s hs hdvd
+      · intro v _ hv46 hdvd
+        have hvv : P v v = strictPartitionCount v := hdiag v
+        have hjj : P j j = b := (hdiag j).trans hj
+        rw [hvv] at hv46
+        rw [hvv, hjj] at hdvd ⊢
+        exact hbmin (strictPartitionCount v) hv46 ⟨v, rfl⟩ hdvd
+
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_finite_successors (L U : ℕ) (s : Finset ℕ) : Set.Finite {p : Finset ℕ × ℕ | StrictPartitionExtension L U p.2 s p.1} := by
   let f : ℕ → Finset ℕ × ℕ := fun x => (insert x s, U + x)
   refine ((Finset.Icc 1 (U + 1 - L)).image f).finite_toSet.subset ?_
@@ -875,7 +1250,7 @@ theorem strictPartitionExtension_finite_successors (L U : ℕ) (s : Finset ℕ) 
   obtain ⟨x, hx, rfl, rfl⟩ := strictPartitionExtension_bound h
   exact Finset.mem_image.mpr ⟨x, hx, rfl⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_chain_of_certificate (A : Finset ℕ) (hpos : ∀ x ∈ A, 0 < x) (hval : ∀ x ∈ A, IsStrictPartitionNumber x) (hdis : Disjoint A strictPartitionSeed) (hanti : DivisibilityAntichain (strictPartitionSeed ∪ A)) (hbudget : ∀ x ∈ A, x ≤ 117 + (A.filter (fun y => y < x)).sum id) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ sets A.card = strictPartitionSeed ∪ A ∧ upper A.card = 168 + A.sum id ∧ ∀ k : ℕ, k < A.card → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1)) := by
   generalize hn : A.card = n
   revert A
@@ -949,7 +1324,7 @@ theorem strictPartitionExtension_chain_of_certificate (A : Finset ℕ) (hpos : �
     exact strictPartitionExtension_append n sets upper hs hu hstep
       (strictPartitionSeed ∪ A) (168 + A.sum id) hext
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_filtered_survivor (A C : Finset ℕ) (hzero : 0 ∉ A) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hrange : ∀ x ∈ C, 117 + A.sum id < 2 * x ∧ x ≤ 117 + A.sum id) (hseed : ∀ x ∈ C, ∀ a ∈ strictPartitionSeed, ¬ (a ∣ x)) (hdouble : ∀ x ∈ C, ∀ a ∈ A, x ≠ 2 * a) (htriple : ∀ x ∈ C, ∀ a ∈ A, x ≠ 3 * a) (hcount : (∑ a ∈ A.filter (fun a => 4 * a ≤ 117 + A.sum id), (C.filter (fun x => a ∣ x)).card) < C.card) : ∃ x ∈ C, ∀ a ∈ strictPartitionSeed ∪ A, ¬ (a ∣ x) ∧ ¬ (x ∣ a) := by
   obtain ⟨x, hx, hav⟩ := strictPartitionExtension_survivor_of_count
     (A.filter (fun a => 4 * a ≤ 117 + A.sum id)) C hcount
@@ -969,7 +1344,71 @@ theorem strictPartitionExtension_filtered_survivor (A C : Finset ℕ) (hzero : 0
       (hdouble x hx a hA) (htriple x hx a hA)
   exact (half_budget_pair_compat_iff A x hsmall hlo havoid).2 hzero
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_minimal_mass_of_digit_bounds (hgap : ∀ (n b t : ℕ) (L : List ℕ) (x : ℕ), b = 2 ^ (n + 1) + 1 → t = (n + 1).fold (fun i _ a => a * (1 + b ^ (i + 1))) 1 → L = (List.range (n + 1)).map (fun k => t / b ^ k % b) → x = t / b ^ (n + 1) % b → 9329 < x → x ≤ 117 + (L.filter (fun a => decide (46 < a) && decide (∀ s ∈ strictPartitionSeed, ¬ s ∣ a) && L.all (fun d => decide (46 < d → d ∣ a → d = a)))).toFinset.sum id) (B : ℕ) (hB : 9329 ≤ B) : ∃ C : Finset ℕ, B < 117 + C.sum id ∧ ∀ x ∈ C, x ≤ B ∧ 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x) := by
+  have hex : ∃ k : ℕ, B < strictPartitionCount k := ⟨2 * B + 3, strictPartitionCount_linear_lower B⟩
+  have hbig : B < strictPartitionCount (Nat.find hex) := Nat.find_spec hex
+  have hz : strictPartitionCount 0 = 1 := by decide
+  have hpos : 0 < Nat.find hex := by
+    by_contra! h
+    have he : Nat.find hex = 0 := by omega
+    rw [he, hz] at hbig
+    omega
+  let n := Nat.find hex - 1
+  have hn : n + 1 = Nat.find hex := by unfold n; omega
+  have hsmall : strictPartitionCount n ≤ B := le_of_not_gt (Nat.find_min hex (show n < Nat.find hex by omega))
+  rw [← hn] at hbig
+  let b := 2 ^ (n + 1) + 1
+  let t := (n + 1).fold (fun i _ a => a * (1 + b ^ (i + 1))) 1
+  let L := (List.range (n + 1)).map (fun k => t / b ^ k % b)
+  have hb : 2 ^ (n + 1) < b := Nat.lt_succ_self _
+  have hL : L = (List.range (n + 1)).map strictPartitionCount := by
+    apply List.map_congr_left
+    intro k hk
+    exact (strictPartitionDigit (n + 1) k b (Nat.le_of_lt (List.mem_range.mp hk)) hb).symm
+  have hx : strictPartitionCount (n + 1) = t / b ^ (n + 1) % b := strictPartitionDigit (n + 1) (n + 1) b le_rfl hb
+  have hmass := hgap n b t L (strictPartitionCount (n + 1)) rfl rfl rfl hx (lt_of_le_of_lt hB hbig)
+  exact (strictPartitionExtension_mass_at_jump n B L hL hsmall hbig).mpr (lt_of_lt_of_le hbig hmass)
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_minimal_mass_below_anchor (B : ℕ) (hB : B < 9329) : ∃ C : Finset ℕ, B < 117 + C.sum id ∧ ∀ x ∈ C, x ≤ B ∧ 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x) := by
+  rcases strictPartitionExtension_minimal_anchor with ⟨A, _, hsum, hA, hbudget⟩
+  by_cases hex : ∃ y : ℕ, y ∈ A ∧ B < y
+  · have hmin_ex : ∀ m y : ℕ, y ≤ m → y ∈ A → B < y →
+        ∃ x₀ : ℕ, x₀ ∈ A ∧ B < x₀ ∧ ∀ z ∈ A, z < x₀ → z ≤ B := by
+      intro m
+      induction m with
+      | zero =>
+        intro y hym _ hBy
+        omega
+      | succ m ih =>
+        intro y hym hyA hBy
+        by_cases hle : y ≤ m
+        · exact ih y hle hyA hBy
+        · by_cases hsmaller : ∃ z : ℕ, z ∈ A ∧ B < z ∧ z < y
+          · rcases hsmaller with ⟨z, hzA, hBz, hzy⟩
+            exact ih z (by omega) hzA hBz
+          · refine ⟨y, hyA, hBy, ?_⟩
+            intro z hzA hzy
+            by_contra hnot
+            exact hsmaller ⟨z, hzA, by omega, hzy⟩
+    rcases hex with ⟨y, hyA, hBy⟩
+    rcases hmin_ex y y (Nat.le_refl y) hyA hBy with ⟨x₀, hx₀A, hBx₀, hmin⟩
+    refine ⟨A.filter (fun y => y < x₀), ?_, ?_⟩
+    · have hbx₀ : x₀ ≤ 117 + (A.filter (fun y => y < x₀)).sum id := hbudget x₀ hx₀A
+      omega
+    · intro x hx
+      rcases Finset.mem_filter.mp hx with ⟨hxA, hxx₀⟩
+      exact ⟨hmin x hxA hxx₀, hA x hxA⟩
+  · refine ⟨A, ?_, ?_⟩
+    · omega
+    · intro x hx
+      have hxle : x ≤ B := by
+        by_contra hnot
+        exact hex ⟨x, hx, by omega⟩
+      exact ⟨hxle, hA x hx⟩
+
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionChain_invariants (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ) (hseed : sets 0 = strictPartitionSeed) (hupper : upper 0 = 168) (hstep : ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) (k : ℕ) : (∀ a ∈ sets k, IsStrictPartitionNumber a) ∧ DivisibilityAntichain (sets k) ∧ CoversBySubsetSums (sets k) 52 (upper k) ∧ 168 + k ≤ upper k := by
   induction k with
   | zero =>
@@ -985,13 +1424,13 @@ theorem strictPartitionChain_invariants (sets : ℕ → Finset ℕ) (upper : ℕ
       strictPartitionExtension_preserves (hstep k) hv ha hc
     exact ⟨hv', ha', hc', le_trans (Nat.succ_le_succ hl) hle⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_finite_of_large_certificate (n : ℕ) (A : Finset ℕ) (hcard : n ≤ A.card) (hpos : ∀ x ∈ A, 0 < x) (hval : ∀ x ∈ A, IsStrictPartitionNumber x) (hdis : Disjoint A strictPartitionSeed) (hanti : DivisibilityAntichain (strictPartitionSeed ∪ A)) (hbudget : ∀ x ∈ A, x ≤ 117 + (A.filter (fun y => y < x)).sum id) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1)) := by
   obtain ⟨sets, upper, hs, hu, _, _, hstep⟩ :=
     strictPartitionExtension_chain_of_certificate A hpos hval hdis hanti hbudget
   exact strictPartitionExtension_chain_truncate A.card n hcard sets upper hs hu hstep
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_filtered_insert (A C : Finset ℕ) (hpos : ∀ a ∈ A, 0 < a) (hval : ∀ a ∈ A, IsStrictPartitionNumber a) (hdis : Disjoint A strictPartitionSeed) (hanti : DivisibilityAntichain (strictPartitionSeed ∪ A)) (hbudget : ∀ a ∈ A, a ≤ 117 + (A.filter (fun b => b < a)).sum id) (hsmall : ∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) (hcval : ∀ x ∈ C, IsStrictPartitionNumber x) (hrange : ∀ x ∈ C, 117 + A.sum id < 2 * x ∧ x ≤ 117 + A.sum id) (hseed : ∀ x ∈ C, ∀ a ∈ strictPartitionSeed, ¬ (a ∣ x)) (hdouble : ∀ x ∈ C, ∀ a ∈ A, x ≠ 2 * a) (htriple : ∀ x ∈ C, ∀ a ∈ A, x ≠ 3 * a) (hcount : (∑ a ∈ A.filter (fun a => 4 * a ≤ 117 + A.sum id), (C.filter (fun x => a ∣ x)).card) < C.card) : ∃ T : Finset ℕ, T.card = A.card + 1 ∧ (∀ a ∈ T, 0 < a) ∧ (∀ a ∈ T, IsStrictPartitionNumber a) ∧ Disjoint T strictPartitionSeed ∧ DivisibilityAntichain (strictPartitionSeed ∪ T) ∧ (∀ a ∈ T, a ≤ 117 + (T.filter (fun b => b < a)).sum id) ∧ (∀ a ∈ strictPartitionSeed ∪ T, 2 * a ≤ 117 + T.sum id) := by
   have hzero : 0 ∉ A := by
     intro h
@@ -1002,7 +1441,7 @@ theorem strictPartitionExtension_filtered_insert (A C : Finset ℕ) (hpos : ∀ 
   obtain ⟨hpos', hval', hdis', hanti', hbudget', hcard⟩ := strictPartitionExtension_certificate_insert_valid A x hpos hval hdis hanti hbudget hxpos (hcval x hx) hmax hcompat hhi
   exact ⟨insert x A, hcard, hpos', hval', hdis', hanti', hbudget', strictPartitionExtension_half_budget_insert A x hsmall hlo hhi⟩
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_finite_of_minimal_mass (n : ℕ) (hmass : ∀ B : ℕ, 9329 ≤ B → B < 9329 * 2 ^ (n - 11) → ∃ C : Finset ℕ, B < 117 + C.sum id ∧ ∀ x ∈ C, x ≤ B ∧ 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x)) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1)) := by
   let P := fun x : ℕ => 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x)
   have seed : ∀ a ∈ strictPartitionSeed, 0 < a ∧ a ≤ 46 := by decide
@@ -1076,7 +1515,7 @@ theorem strictPartitionExtension_finite_of_minimal_mass (n : ℕ) (hmass : ∀ B
   obtain ⟨s,u,A,hs,hu,hstep,_⟩ := build (n-11) le_rfl
   exact strictPartitionExtension_chain_truncate (11+(n-11)) n (by omega) s u hs hu hstep
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_unbounded_successor (s : Finset ℕ) (U : ℕ) (h : ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = s ∧ upper 0 = U ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) : ∃ (t : Finset ℕ) (V : ℕ), StrictPartitionExtension 52 U V s t ∧ ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = t ∧ upper 0 = V ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1)) := by
   classical
   let A : Set (Finset ℕ × ℕ) :=
@@ -1111,7 +1550,7 @@ theorem strictPartitionExtension_unbounded_successor (s : Finset ℕ) (U : ℕ) 
   intro k hk
   exact hstep (k + 1) (Nat.succ_lt_succ (lt_of_lt_of_le hk hle))
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_finite_of_filtered_count (n : ℕ) (hsupply : ∀ A : Finset ℕ, A.card < n → (∀ a ∈ A, 0 < a) → (∀ a ∈ A, IsStrictPartitionNumber a) → Disjoint A strictPartitionSeed → DivisibilityAntichain (strictPartitionSeed ∪ A) → (∀ a ∈ A, a ≤ 117 + (A.filter (fun b => b < a)).sum id) → (∀ a ∈ strictPartitionSeed ∪ A, 2 * a ≤ 117 + A.sum id) → ∃ C : Finset ℕ, (∀ x ∈ C, IsStrictPartitionNumber x) ∧ (∀ x ∈ C, 117 + A.sum id < 2 * x ∧ x ≤ 117 + A.sum id) ∧ (∀ x ∈ C, ∀ a ∈ strictPartitionSeed, ¬ (a ∣ x)) ∧ (∀ x ∈ C, ∀ a ∈ A, x ≠ 2 * a) ∧ (∀ x ∈ C, ∀ a ∈ A, x ≠ 3 * a) ∧ (∑ a ∈ A.filter (fun a => 4 * a ≤ 117 + A.sum id), (C.filter (fun x => a ∣ x)).card) < C.card) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1)) := by
   have build : ∀ m : ℕ, m ≤ n → ∃ A : Finset ℕ,
       A.card = m ∧
@@ -1143,14 +1582,14 @@ theorem strictPartitionExtension_finite_of_filtered_count (n : ℕ) (hsupply : �
   obtain ⟨A, hcard, hp, hv, hd, ha, hb, _⟩ := build n (le_refl n)
   exact strictPartitionExtension_finite_of_large_certificate n A hcard.ge hp hv hd ha hb
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_finite_eleven (n : ℕ) (hn : n ≤ 11) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = strictPartitionSeed ∧ upper 0 = 168 ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1)) := by
   apply strictPartitionExtension_finite_of_minimal_mass n
   intro B hlo hhi
   rw [Nat.sub_eq_zero_of_le hn, pow_zero, mul_one] at hhi
   exact False.elim (Nat.not_lt_of_ge hlo hhi)
 
--- [Verified by Lean 4.37.1]
+-- [Proof draft included · run `lake build` to verify]
 theorem strictPartitionExtension_infinite_of_finite (s : Finset ℕ) (U : ℕ) (h : ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = s ∧ upper 0 = U ∧ ∀ k : ℕ, k < n → StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1))) : ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ), sets 0 = s ∧ upper 0 = U ∧ ∀ k : ℕ, StrictPartitionExtension 52 (upper k) (upper (k + 1)) (sets k) (sets (k + 1)) := by
   let P : Finset ℕ × ℕ → Prop := fun p =>
     ∀ n : ℕ, ∃ (sets : ℕ → Finset ℕ) (upper : ℕ → ℕ),
@@ -1169,6 +1608,67 @@ theorem strictPartitionExtension_infinite_of_finite (s : Finset ℕ) (U : ℕ) (
   refine ⟨fun n => (path n).val.1, fun n => (path n).val.2, rfl, rfl, ?_⟩
   intro k
   exact Classical.choose_spec (step (path k))
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_interval_mass (P : ℕ → Prop) (B m : ℕ) (A C : Finset ℕ) (hm : m ≤ B) (hA : ∀ x ∈ A, x < m ∧ P x) (hC : ∀ x ∈ C, m ≤ x ∧ x ≤ B ∧ P x) (hprefix : m ≤ 117 + A.sum id) (hlocal : B < m + C.sum id) : ∃ D : Finset ℕ, B < 117 + D.sum id ∧ ∀ x ∈ D, x ≤ B ∧ P x := by
+  refine ⟨A ∪ C, ⟨?_, ?_⟩⟩
+  · have hdisj : Disjoint A C := by
+      rw [Finset.disjoint_left]
+      intro x hxA hxC
+      have h1 := (hA x hxA).1
+      have h2 := (hC x hxC).1
+      omega
+    have hsum : (A ∪ C).sum id = A.sum id + C.sum id := Finset.sum_union hdisj
+    rw [hsum]
+    omega
+  · intro x hx
+    rcases Finset.mem_union.mp hx with hxA | hxC
+    · obtain ⟨hxm, hPx⟩ := hA x hxA
+      exact ⟨by omega, hPx⟩
+    · obtain ⟨_, hxB, hPx⟩ := hC x hxC
+      exact ⟨hxB, hPx⟩
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_first_failure_interval (P : ℕ → Prop) (B m : ℕ) (hm : m ≤ B) (hfail : ¬ ∃ D : Finset ℕ, B < 117 + D.sum id ∧ ∀ x ∈ D, x ≤ B ∧ P x) (hprev : ∃ A : Finset ℕ, m ≤ 117 + A.sum id ∧ ∀ x ∈ A, x < m ∧ P x) (C : Finset ℕ) (hC : ∀ x ∈ C, m ≤ x ∧ x ≤ B ∧ P x) : m + C.sum id ≤ B := by
+  rcases hprev with ⟨A, hprefix, hA⟩
+  exact not_lt.mp fun hlocal =>
+    hfail (strictPartitionExtension_interval_mass P B m A C hm hA hC hprefix hlocal)
+
+-- [Proof draft included · run `lake build` to verify]
+theorem strictPartitionExtension_minimal_mass_of_no_obstruction (hobst : ∀ B : ℕ, 9329 ≤ B → (∀ m : ℕ, m ≤ B → ∀ C : Finset ℕ, (∀ x ∈ C, m ≤ x ∧ x ≤ B ∧ 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x)) → m + C.sum id ≤ B) → False) (B : ℕ) : ∃ D : Finset ℕ, B < 117 + D.sum id ∧ ∀ x ∈ D, x ≤ B ∧ 46 < x ∧ IsStrictPartitionNumber x ∧ (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧ (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x) := by
+  let Q : ℕ → Prop := fun x =>
+    46 < x ∧ IsStrictPartitionNumber x ∧
+      (∀ s ∈ strictPartitionSeed, ¬ s ∣ x) ∧
+      (∀ d : ℕ, 46 < d → IsStrictPartitionNumber d → d ∣ x → d = x)
+  have hall : ∀ n b : ℕ, b ≤ n → ∃ D : Finset ℕ, b < 117 + D.sum id ∧ ∀ x ∈ D, x ≤ b ∧ Q x := by
+    intro n
+    induction n with
+    | zero =>
+      intro b hbn
+      exact strictPartitionExtension_minimal_mass_below_anchor b (by omega)
+    | succ n ih =>
+      intro b hbn
+      by_cases hle : b ≤ n
+      · exact ih b hle
+      · by_cases hlt : b < 9329
+        · exact strictPartitionExtension_minimal_mass_below_anchor b hlt
+        · by_contra hfail
+          have hb : 9329 ≤ b := by omega
+          refine hobst b hb (fun m hm C hC => ?_)
+          have hprev : ∃ A : Finset ℕ, m ≤ 117 + A.sum id ∧ ∀ x ∈ A, x < m ∧ Q x := by
+            by_cases hm0 : m = 0
+            · refine ⟨∅, ?_, ?_⟩
+              · omega
+              · intro x hx
+                simp at hx
+            · have hmn : m - 1 ≤ n := by omega
+              rcases ih (m - 1) hmn with ⟨A, hAsum, hAmem⟩
+              refine ⟨A, by omega, ?_⟩
+              intro x hx
+              rcases hAmem x hx with ⟨hxle, hxQ⟩
+              exact ⟨by omega, hxQ⟩
+          exact strictPartitionExtension_first_failure_interval Q b m hm hfail hprev C hC
+  exact hall B B (Nat.le_refl B)
 
 /--
 Remaining Open Goals (not yet formally proved — commented so `lake build` verifies all proved declarations cleanly without `sorry`):
